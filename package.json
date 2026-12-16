@@ -19,7 +19,9 @@
     "check:tools": "npm run build && node scripts/generate-tool-registry.mjs --check",
     "test": "npm run build && node scripts/test-detector.mjs",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "verify:diet": "npm run build && node scripts/verify-tool-diet.mjs",
+    "verify:firecrawl-consolidation": "npm run build && node scripts/verify-firecrawl-consolidation.mjs"
   },
   "keywords": [
     "mcp",

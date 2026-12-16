@@ -4,7 +4,7 @@
   <img src="https://raw.githubusercontent.com/sahilchouksey/search-mcp-rotator/main/poster.png" alt="Search MCP Rotator" width="100%" />
 </p>
 
-A local MCP proxy that transparently rotates API keys across search providers. When a key is rate-limited, exhausted, or errors, it automatically switches to the next key and retries — invisible to the MCP client.
+A local MCP proxy that transparently rotates API keys across search providers. When a key is rate-limited, exhausted, or errors, it automatically switches the next key and retries — invisible to the MCP client. Supports remote HTTP MCP providers and local stdio MCP providers.
 
 ---
 
@@ -84,17 +84,137 @@ One entry covers all your configured providers.
 | **Tavily**      | Query param   | Real-time web search, extract, map, crawl       |
 | **Dappier**     | Query param   | Real-time news, finance, sports, weather        |
 | **Parallel**    | Custom header | Highest-accuracy general web search             |
+| **CiteRocket**  | Stdio + env   | Reddit search, posts, comments, subreddits, users |
 
 ---
 
 ## Features
 
 - **Transparent Key Rotation** — automatic failover between API keys
-- **Multi-Provider Support** — 8 providers, different auth patterns handled automatically
+- **Multi-Provider Support** — 9 providers, HTTP auth patterns and stdio env injection handled automatically
 - **Flexible Rotation Strategies** — round-robin, priority, random per tool call
 - **Circuit Breaker** — prevents cascading failures
 - **Configurable Cooldowns** — smart recovery timing per provider
 - **Bulk Key Entry** — paste comma-separated keys during setup
+- **Tool-Definition Diet** — opt-in context compression (saves ~60% of `tools/list` tokens, calling behaviour unchanged)
+
+---
+
+## Tool-Definition Diet (Context Compression)
+
+OpenCode and similar eager-loading clients inject the full `tools/list` response into the model context on every session. With 67 tools across 9 providers the default payload is **~116 KB / ~29 k tokens**. The tool-definition diet trims verbose descriptions and non-functional schema annotations at `tools/list` exposure time, reducing this to **~49 KB / ~12 k tokens** — a **~58% saving** — while keeping the AI contract byte-identical:
+
+| What is kept (never changed) | What is stripped |
+|---|---|
+| All 67 tool names (`provider__toolname`) | Verbose multi-paragraph tool descriptions (truncated to first sentence) |
+| All property names, types, required arrays, enums | Per-property `description` fields |
+| `additionalProperties`, `format`, `minLength`, `maxLength` | `annotations` object (title, readOnlyHint, etc.) |
+| Upstream routing, key rotation, retry logic | `$schema` meta-annotation |
+
+The model calls tools **exactly as it does today** — same names, same arguments, same results.
+
+### Per-provider savings
+
+| Provider | Tools | OFF (bytes) | ON (bytes) | Saved |
+|---|---|---|---|---|
+| brightdata | 5 | 4,500 | 2,402 | 46.6% |
+| citerocket | 14 | 8,578 | 5,058 | 41.0% |
+| dappier | 8 | 9,098 | 4,573 | 49.7% |
+| exa | 2 | 2,467 | 803 | 67.5% |
+| firecrawl | 19 | 52,311 | 15,663 | **70.1%** |
+| linkup | 2 | 4,285 | 1,761 | 58.9% |
+| olostep | 10 | 12,938 | 6,069 | 53.1% |
+| parallel | 2 | 12,273 | 8,147 | 33.6% |
+| tavily | 5 | 9,747 | 4,202 | 56.9% |
+| **Total** | **67** | **116,109** | **48,590** | **58.2%** |
+
+Firecrawl dominates the savings (19 tools with very long descriptions). Parallel's savings are lower (33.6%) because its schema structure is larger relative to its descriptions.
+
+### Enabling the diet
+
+**Option A — env var (no config file edit needed, recommended for opencode.json):**
+
+```jsonc
+// ~/.config/opencode/opencode.json
+{
+  "mcp": {
+    "search": {
+      "type": "local",
+      "command": ["npx", "-y", "search-mcp-rotator@latest"],
+      "enabled": true,
+      "timeout": 60000,
+      "environment": {
+        "MCP_ROTATOR_CONSOLIDATED_TOOLS": "1"
+      }
+    }
+  }
+}
+```
+
+**Option B — config file:**
+
+```json
+{
+  "logLevel": "info",
+  "consolidatedTools": true,
+  "providers": { ... }
+}
+```
+
+**Precedence:** env var wins over config file when both are set. The flag is `false` by default — omitting it produces byte-identical output to previous versions.
+
+---
+
+## Firecrawl Tool Consolidation (Additional Context Savings)
+
+When `consolidatedTools` is ON, three Firecrawl tool families are further merged into single action-dispatched tools, reducing Firecrawl from **19 → 10 tools** and saving an additional **~75.6%** of the Firecrawl payload:
+
+| Family | OFF tools | ON tools | Upstream tools replaced |
+|---|---|---|---|
+| monitor | 8 | 1 (`firecrawl__firecrawl_monitor`) | monitor_create/get/list/update/delete/run/checks/check |
+| agent | 2 | 1 (`firecrawl__firecrawl_agent`) | firecrawl_agent, firecrawl_agent_status |
+| interact | 2 | 1 (`firecrawl__firecrawl_interact`) | firecrawl_interact, firecrawl_interact_stop |
+| search, scrape, crawl, map, extract, check_crawl_status, search_feedback | 7 | 7 | (unchanged) |
+
+### Calling consolidated tools
+
+Each consolidated tool requires an `action` field:
+
+```json
+// List all monitors
+{ "name": "firecrawl__firecrawl_monitor", "arguments": { "action": "list" } }
+
+// Start an agent research job
+{ "name": "firecrawl__firecrawl_agent", "arguments": { "action": "start", "prompt": "Find the founders of Firecrawl" } }
+
+// Poll agent status
+{ "name": "firecrawl__firecrawl_agent", "arguments": { "action": "status", "id": "<job-id>" } }
+
+// Interact with a live browser session
+{ "name": "firecrawl__firecrawl_interact", "arguments": { "action": "interact", "scrapeId": "<id>", "prompt": "Click the first result" } }
+```
+
+### Progressive disclosure — `action="help"`
+
+The consolidated tools carry only a compact description at `tools/list` time. To load the **full upstream documentation** for any family (complete arg docs, examples, required fields), call the tool with `action="help"`:
+
+```json
+{ "name": "firecrawl__firecrawl_agent", "arguments": { "action": "help" } }
+```
+
+This returns `isError: false` with the complete per-action documentation derived from the live registry — no upstream API call is made. The model can call `action="help"` before using a family it hasn't seen before, loading full context only when needed.
+
+### Legacy call compatibility
+
+Legacy prefixed calls (e.g. `firecrawl__firecrawl_monitor_create`) continue to work in consolidated mode — they fall through to the existing routing path unchanged.
+
+### Total savings with consolidation ON
+
+| Mode | Firecrawl tools | Firecrawl bytes | Total tools | Total bytes |
+|---|---|---|---|---|
+| OFF (default) | 19 | 52,311 | 67 | 116,109 |
+| ON (diet only) | 19 | 15,663 | 67 | 48,590 |
+| ON (diet + consolidation) | **10** | **~12,741** | **44** | **~40,621** |
 
 ---
 
@@ -117,16 +237,29 @@ cp config.example.json ~/.config/search-mcp-rotator/config.json
       "keys": ["your_exa_key_1", "your_exa_key_2"],
       "strategy": "round-robin",
       "cooldownMs": 60000
+    },
+    "citerocket": {
+      "enabled": true,
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@citerocket/reddit-mcp@0.1.0"],
+      "keyEnvVar": "CITEROCKET_API_KEY",
+      "keys": ["cite_live_your_key"],
+      "strategy": "round-robin",
+      "cooldownMs": 60000
     }
   }
 }
 ```
+
+Providers default to `"transport": "http"` when omitted. For `"transport": "stdio"`, the rotator spawns `command` + `args` and injects the active key into `keyEnvVar` for each key rotation.
 
 Keys can also be set via environment variables:
 
 ```bash
 export EXA_KEYS="key1,key2,key3"
 export FIRECRAWL_KEYS="key1,key2"
+export CITEROCKET_KEYS="cite_live_key1,cite_live_key2"
 ```
 
 ---
@@ -164,9 +297,9 @@ MCP Client (OpenCode / Pi / etc.)
 │     mark degraded       │
 │     rotate key, retry   │
 └─────────────────────────┘
-        │  HTTP (Streamable HTTP)
+        │  HTTP (Streamable HTTP) or stdio (child process)
         ▼
-  Remote MCP Provider
+  Remote or local MCP Provider
 ```
 
 ---
@@ -188,6 +321,12 @@ Regenerate the registry from your configured providers:
 
 ```bash
 npm run generate:tools
+```
+
+To add/refresh one provider without touching the other snapshots:
+
+```bash
+node scripts/generate-tool-registry.mjs --merge --provider=citerocket
 ```
 
 Check whether live provider schemas drifted from the committed snapshot:

@@ -1,7 +1,7 @@
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
@@ -15,12 +15,15 @@ import type {
 } from "./types.js";
 import { KeyPool } from "./key-pool.js";
 import { ExhaustionDetector, extractCooldown } from "./detector.js";
-import { AuthInjector } from "./auth-injector.js";
+import { createClientTransport } from "./transport.js";
 import { logger } from "./logger.js";
 import {
   exposeProviderTools,
   getStaticProviderTools,
   unprefixToolName,
+  applyDefinitionDiet,
+  buildFirecrawlConsolidatedTools,
+  routeFirecrawlConsolidatedCall,
 } from "./tool-registry.js";
 import { createToolCache, type ToolCache } from "./tool-cache.js";
 import {
@@ -35,9 +38,8 @@ interface ProviderState {
   config: ProviderConfig;
   keyPool: KeyPool;
   detector: ExhaustionDetector;
-  authInjector: AuthInjector;
   client: Client;
-  transport: StreamableHTTPClientTransport | null;
+  transport: Transport | null;
   currentKey: string;
   tools: Tool[];
   connected: boolean;
@@ -51,10 +53,11 @@ export class MultiProxy {
   private providers: Map<string, ProviderState> = new Map();
   private cache: ToolCache;
   private readonly discoveryTimeoutMs: number;
+  private readonly consolidatedTools: boolean;
 
   constructor(
     configs: Record<string, ProviderConfig>,
-    opts?: { discoveryTimeoutMs?: number; toolCacheTtlMs?: number },
+    opts?: { discoveryTimeoutMs?: number; toolCacheTtlMs?: number; consolidatedTools?: boolean },
   ) {
     this.server = new Server(
       { name: "search-mcp-rotator", version: "1.0.0" },
@@ -63,6 +66,7 @@ export class MultiProxy {
     this.discoveryTimeoutMs =
       opts?.discoveryTimeoutMs ?? DISCOVERY_TIMEOUT_MS;
     this.cache = createToolCache(opts?.toolCacheTtlMs ?? TOOL_CACHE_TTL_MS);
+    this.consolidatedTools = opts?.consolidatedTools ?? false;
 
     for (const [name, config] of Object.entries(configs)) {
       if (!config.enabled) continue;
@@ -71,7 +75,6 @@ export class MultiProxy {
         config,
         keyPool: new KeyPool(config),
         detector: new ExhaustionDetector(name, config.exhaustionPatterns),
-        authInjector: new AuthInjector(config),
         client: new Client(
           { name: `${name}-client`, version: "1.0.0" },
           { capabilities: {} },
@@ -106,14 +109,7 @@ export class MultiProxy {
     state.connectionPromise = (async () => {
       try {
         state.currentKey = state.keyPool.next();
-        const { url, headers } = state.authInjector.inject(
-          state.currentKey,
-          state.config.url,
-        );
-
-        state.transport = new StreamableHTTPClientTransport(new URL(url), {
-          requestInit: { headers },
-        });
+        state.transport = createClientTransport(state.config, state.currentKey);
         await state.client.connect(state.transport, {
           timeout: this.discoveryTimeoutMs,
         });
@@ -196,10 +192,7 @@ export class MultiProxy {
       { capabilities: {} },
     );
 
-    const { url, headers } = state.authInjector.inject(key, state.config.url);
-    state.transport = new StreamableHTTPClientTransport(new URL(url), {
-      requestInit: { headers },
-    });
+    state.transport = createClientTransport(state.config, key);
     await state.client.connect(state.transport);
     state.connected = true;
     state.currentKey = key;
@@ -286,12 +279,73 @@ export class MultiProxy {
         allTools.push(...exposeProviderTools(name, state.tools));
       }
 
-      return { tools: allTools };
+      if (!this.consolidatedTools) {
+        return { tools: allTools };
+      }
+
+      // Consolidation path: replace firecrawl monitor/agent/interact families,
+      // then apply definition diet to all tools.
+      const firecrawlTools = allTools.filter(
+        (t) => unprefixToolName(t.name)?.provider === "firecrawl",
+      );
+      const otherTools = allTools.filter(
+        (t) => unprefixToolName(t.name)?.provider !== "firecrawl",
+      );
+      const consolidatedFc = buildFirecrawlConsolidatedTools(firecrawlTools);
+      return { tools: applyDefinitionDiet([...otherTools, ...consolidatedFc]) };
     });
 
     // tools/call — route to correct provider with key rotation
     this.server.setRequestHandler(CallToolRequestSchema, async (request) => {
       const prefixedName = request.params.name;
+
+      // ── Consolidated firecrawl routing (only active when flag ON) ──────────
+      if (this.consolidatedTools) {
+        const fcRoute = routeFirecrawlConsolidatedCall(
+          prefixedName,
+          (request.params.arguments ?? {}) as Record<string, unknown>,
+        );
+        if (fcRoute) {
+          // help action → return docs immediately, no upstream call
+          if (fcRoute.isHelp) {
+            return {
+              content: [{ type: "text", text: fcRoute.helpText ?? "" }],
+              isError: false,
+            };
+          }
+
+          const state = this.providers.get("firecrawl");
+          if (!state)
+            throw new Error("firecrawl provider not configured or disabled");
+
+          const previousLock = state.callLock;
+          let releaseLock!: () => void;
+          state.callLock = new Promise<void>((r) => {
+            releaseLock = r;
+          });
+          await previousLock;
+          try {
+            const syntheticRequest = {
+              ...request,
+              params: {
+                ...request.params,
+                name: fcRoute.upstreamToolName,
+                arguments: fcRoute.upstreamArgs,
+              },
+            };
+            return await this.handleToolCall(
+              state,
+              fcRoute.upstreamToolName,
+              syntheticRequest,
+            );
+          } finally {
+            releaseLock();
+          }
+        }
+        // Fall through: non-consolidated call (firecrawl_scrape, firecrawl_search,
+        // any other provider, or legacy prefixed call like firecrawl__firecrawl_monitor_create)
+      }
+
       const parsed = unprefixToolName(prefixedName);
 
       if (!parsed) throw new Error(`Unknown tool: ${prefixedName}`);

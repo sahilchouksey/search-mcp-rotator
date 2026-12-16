@@ -1,5 +1,6 @@
 {
   "logLevel": "info",
+  "consolidatedTools": false,
   "providers": {
     "exa": {
       "enabled": true,
@@ -90,6 +91,18 @@
       "keys": [
         "parallel_key_1",
         "parallel_key_2"
+      ],
+      "strategy": "round-robin",
+      "cooldownMs": 60000
+    },
+    "citerocket": {
+      "enabled": true,
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@citerocket/reddit-mcp@0.1.0"],
+      "keyEnvVar": "CITEROCKET_API_KEY",
+      "keys": [
+        "cite_live_key_1"
       ],
       "strategy": "round-robin",
       "cooldownMs": 60000

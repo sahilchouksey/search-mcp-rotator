@@ -1,7 +1,7 @@
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
@@ -15,11 +15,14 @@ import type {
 } from "./types.js";
 import { KeyPool } from "./key-pool.js";
 import { ExhaustionDetector, extractCooldown } from "./detector.js";
-import { AuthInjector } from "./auth-injector.js";
+import { createClientTransport } from "./transport.js";
 import { logger } from "./logger.js";
 import {
   getStaticProviderTools,
   injectStrategyParam,
+  applyDefinitionDiet,
+  buildFirecrawlConsolidatedTools,
+  routeFirecrawlConsolidatedCall,
 } from "./tool-registry.js";
 import { createToolCache, type ToolCache } from "./tool-cache.js";
 import {
@@ -40,12 +43,8 @@ export async function warmupCache(
       .filter(([, cfg]) => cfg.enabled)
       .map(async ([name, cfg]) => {
         const keyPool = new KeyPool(cfg);
-        const authInjector = new AuthInjector(cfg);
         const key = keyPool.next();
-        const { url, headers } = authInjector.inject(key, cfg.url);
-        const transport = new StreamableHTTPClientTransport(new URL(url), {
-          requestInit: { headers },
-        });
+        const transport = createClientTransport(cfg, key);
         const client = new Client(
           { name: `${name}-warmup`, version: "1.0.0" },
           { capabilities: {} },
@@ -69,19 +68,20 @@ export async function warmupCache(
 export class MCPProxy {
   private server: Server;
   private upstreamClient: Client;
-  private upstreamTransport: StreamableHTTPClientTransport | null = null;
+  private upstreamTransport: Transport | null = null;
   private currentKey: string = "";
   private tools: Tool[] = [];
   private cache: ToolCache;
   private readonly discoveryTimeoutMs: number;
+  private readonly consolidatedTools: boolean;
 
   constructor(
     private readonly providerName: string,
     private readonly config: ProviderConfig,
     private readonly keyPool: KeyPool,
     private readonly detector: ExhaustionDetector,
-    private readonly authInjector: AuthInjector,
-    opts?: { discoveryTimeoutMs?: number; toolCacheTtlMs?: number },
+    _authInjector?: unknown,
+    opts?: { discoveryTimeoutMs?: number; toolCacheTtlMs?: number; consolidatedTools?: boolean },
   ) {
     this.server = new Server(
       { name: `${providerName}-rotator`, version: "1.0.0" },
@@ -90,6 +90,7 @@ export class MCPProxy {
     this.discoveryTimeoutMs =
       opts?.discoveryTimeoutMs ?? DISCOVERY_TIMEOUT_MS;
     this.cache = createToolCache(opts?.toolCacheTtlMs ?? TOOL_CACHE_TTL_MS);
+    this.consolidatedTools = opts?.consolidatedTools ?? false;
     this.tools = getStaticProviderTools(providerName);
     this.upstreamClient = new Client(
       { name: `${providerName}-rotator-client`, version: "1.0.0" },
@@ -114,19 +115,13 @@ export class MCPProxy {
       } catch {}
     }
 
-    const { url, headers } = this.authInjector.inject(key, this.config.url);
-
-    this.upstreamTransport = new StreamableHTTPClientTransport(new URL(url), {
-      requestInit: { headers },
-    });
+    this.upstreamTransport = createClientTransport(this.config, key);
     await this.upstreamClient.connect(this.upstreamTransport, {
       timeout: this.discoveryTimeoutMs,
     });
     this.currentKey = key;
 
-    logger.debug(`Connected to upstream with key: ${this.maskKey(key)}`, {
-      url,
-    });
+    logger.debug(`Connected to upstream with key: ${this.maskKey(key)}`);
   }
 
   private async discoverTools(): Promise<Tool[]> {
@@ -258,11 +253,45 @@ export class MCPProxy {
         ...tool,
         inputSchema: injectStrategyParam(tool.inputSchema),
       }));
-      return { tools: toolsWithStrategy };
+      let finalTools = toolsWithStrategy;
+      if (this.consolidatedTools) {
+        // For firecrawl single-provider mode: replace monitor/agent/interact families
+        const consolidated = buildFirecrawlConsolidatedTools(toolsWithStrategy);
+        finalTools = applyDefinitionDiet(consolidated);
+      }
+      return { tools: finalTools };
     });
 
     // tools/call — forward with key rotation
     this.server.setRequestHandler(CallToolRequestSchema, async (request) => {
+      // ── Consolidated firecrawl routing for single-provider mode ───────────
+      // In single-provider mode, tool names arrive WITHOUT the provider prefix.
+      // Synthesize the prefix so routeFirecrawlConsolidatedCall can parse it.
+      if (this.consolidatedTools && this.providerName === "firecrawl") {
+        const syntheticPrefixed = `firecrawl__${request.params.name}`;
+        const fcRoute = routeFirecrawlConsolidatedCall(
+          syntheticPrefixed,
+          (request.params.arguments ?? {}) as Record<string, unknown>,
+        );
+        if (fcRoute) {
+          if (fcRoute.isHelp) {
+            return {
+              content: [{ type: "text", text: fcRoute.helpText ?? "" }],
+              isError: false,
+            };
+          }
+          const cleanRequest = {
+            ...request,
+            params: {
+              ...request.params,
+              name: fcRoute.upstreamToolName,
+              arguments: fcRoute.upstreamArgs,
+            },
+          };
+          return this.handleToolCall(cleanRequest);
+        }
+        // Fall through: non-consolidated firecrawl tool (scrape, search, etc.)
+      }
       return this.handleToolCall(request);
     });
   }

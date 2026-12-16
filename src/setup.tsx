@@ -20,6 +20,7 @@ const PROVIDERS = [
   { id: 'olostep',    name: 'Olostep',    description: 'Search + extract + AI answers with citations',       url: 'https://mcp.olostep.com/mcp',     authPattern: 'bearer',      cooldownMs: 300000, keyHint: 'olostep.com → Dashboard → API Keys',                     keyUrl: 'https://olostep.com' },
   { id: 'dappier',    name: 'Dappier',    description: 'Real-time news, finance, sports, weather',          url: 'https://mcp.dappier.com/mcp',     authPattern: 'queryparam',  cooldownMs: 300000, keyHint: 'dappier.com → Dashboard → API Keys',                     keyUrl: 'https://dappier.com',   queryParamName: 'apiKey' },
   { id: 'parallel',   name: 'Parallel',   description: 'Highest-accuracy general web search',               url: 'https://search.parallel.ai/mcp',  authPattern: 'customheader',cooldownMs: 60000,  keyHint: 'platform.parallel.ai → API Keys',                        keyUrl: 'https://parallel.ai',   headerName: 'x-api-key' },
+  { id: 'citerocket', name: 'CiteRocket', description: 'Reddit API: posts, comments, search, users',        url: '',                                authPattern: 'bearer',      cooldownMs: 60000,  keyHint: 'citerocket.com → Dashboard → API Keys (prefix: cite_live_)', keyUrl: 'https://www.citerocket.com', transport: 'stdio', command: 'npx', args: ['-y', '@citerocket/reddit-mcp@0.1.0'], keyEnvVar: 'CITEROCKET_API_KEY' },
 ] as const
 
 type ProviderId = typeof PROVIDERS[number]['id']
@@ -32,9 +33,24 @@ function openUrl(url: string) {
 }
 
 function buildEntry(p: Provider, keys: string[]): Record<string, unknown> {
-  const e: Record<string, unknown> = { enabled: true, url: p.url, authPattern: p.authPattern, keys: [...keys], strategy: 'round-robin', cooldownMs: p.cooldownMs }
-  if (p.authPattern === 'queryparam')   (e as any).queryParamName = (p as any).queryParamName
-  if (p.authPattern === 'customheader') (e as any).headerName     = (p as any).headerName
+  const entry = p as any
+  const e: Record<string, unknown> = {
+    enabled: true,
+    keys: [...keys],
+    strategy: 'round-robin',
+    cooldownMs: p.cooldownMs,
+  }
+  if (entry.transport === 'stdio') {
+    e.transport = 'stdio'
+    e.command = entry.command
+    e.args = [...entry.args]
+    e.keyEnvVar = entry.keyEnvVar
+    return e
+  }
+  e.url = p.url
+  e.authPattern = p.authPattern
+  if (p.authPattern === 'queryparam')   e.queryParamName = entry.queryParamName
+  if (p.authPattern === 'customheader') e.headerName     = entry.headerName
   return e
 }
 

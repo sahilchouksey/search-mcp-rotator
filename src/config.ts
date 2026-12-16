@@ -21,25 +21,80 @@ const ExhaustionPatternSchema = z.object({
 
 const ProviderConfigSchema = z.object({
   enabled: z.boolean().default(true),
-  url: z.string().url(),
-  authPattern: AuthPatternSchema,
+  transport: z.enum(['http', 'stdio']).default('http'),
+  url: z.string().url().optional(),
+  authPattern: AuthPatternSchema.optional(),
   
   // Auth pattern specific fields
   headerName: z.string().optional(),      // For 'customheader'
   queryParamName: z.string().optional(),  // For 'queryparam'
+
+  // Stdio transport fields
+  command: z.string().optional(),
+  args: z.array(z.string()).default([]),
+  env: z.record(z.string(), z.string()).default({}),
+  keyEnvVar: z.string().optional(),
   
   keys: z.array(z.string()).min(1),
   strategy: RotationStrategySchema.default('round-robin'),
   cooldownMs: z.number().default(60000),
   
   exhaustionPatterns: ExhaustionPatternSchema.optional()
+}).superRefine((config, ctx) => {
+  if (config.transport === 'stdio') {
+    if (!config.command) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "command is required when transport is 'stdio'",
+        path: ['command'],
+      })
+    }
+    if (!config.keyEnvVar) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "keyEnvVar is required when transport is 'stdio'",
+        path: ['keyEnvVar'],
+      })
+    }
+    return
+  }
+
+  if (!config.url) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "url is required when transport is 'http'",
+      path: ['url'],
+    })
+  }
+  if (!config.authPattern) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "authPattern is required when transport is 'http'",
+      path: ['authPattern'],
+    })
+  }
+  if (config.authPattern === 'queryparam' && !config.queryParamName) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "queryParamName is required for queryparam auth pattern",
+      path: ['queryParamName'],
+    })
+  }
+  if (config.authPattern === 'customheader' && !config.headerName) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "headerName is required for customheader auth pattern",
+      path: ['headerName'],
+    })
+  }
 })
 
 const ConfigSchema = z.object({
   logLevel: LogLevelSchema.default('info'),
   providers: z.record(ProviderConfigSchema),
   discoveryTimeoutMs: z.number().positive().optional(),
-  toolCacheTtlMs: z.number().positive().optional()
+  toolCacheTtlMs: z.number().positive().optional(),
+  consolidatedTools: z.boolean().default(false),
 })
 
 export async function loadConfig(filePath: string): Promise<Config> {
@@ -68,6 +123,12 @@ function mergeWithEnv(config: any): any {
     if (envValue) {
       config.providers[providerName].keys = envValue.split(',').map((k: string) => k.trim())
     }
+  }
+
+  // Tool-definition diet toggle via env var (takes precedence over config file)
+  const envConsolidated = process.env.MCP_ROTATOR_CONSOLIDATED_TOOLS
+  if (envConsolidated !== undefined) {
+    config.consolidatedTools = envConsolidated === '1' || envConsolidated.toLowerCase() === 'true'
   }
   
   return config

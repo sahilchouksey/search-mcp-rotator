@@ -4,11 +4,10 @@ import path from "node:path";
 import process from "node:process";
 
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
-import { AuthInjector } from "../dist/auth-injector.js";
 import { loadConfig } from "../dist/config.js";
 import { KeyPool } from "../dist/key-pool.js";
+import { createClientTransport, describeProviderTransport } from "../dist/transport.js";
 
 const DEFAULT_OUTPUT = path.join(
   process.cwd(),
@@ -22,12 +21,14 @@ function parseArgs(argv) {
     provider: undefined,
     check: false,
     allowPartial: false,
+    merge: false,
   };
 
   for (let i = 2; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--check") args.check = true;
     else if (arg === "--allow-partial") args.allowPartial = true;
+    else if (arg === "--merge") args.merge = true;
     else if (arg === "--config" && argv[i + 1]) args.config = argv[++i];
     else if (arg.startsWith("--config="))
       args.config = arg.slice("--config=".length);
@@ -73,23 +74,14 @@ function normalizeTools(tools) {
   return [...tools].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function redactProviderUrl(url) {
-  const parsed = new URL(url);
-  for (const key of [...parsed.searchParams.keys()]) {
-    if (/key|token|secret|auth/i.test(key))
-      parsed.searchParams.set(key, "<redacted>");
-  }
-  return parsed.toString();
+function redactProviderUrl(config) {
+  return describeProviderTransport(config);
 }
 
 async function fetchProviderTools(name, config) {
   const keyPool = new KeyPool(config);
-  const authInjector = new AuthInjector(config);
   const key = keyPool.next();
-  const { url, headers } = authInjector.inject(key, config.url);
-  const transport = new StreamableHTTPClientTransport(new URL(url), {
-    requestInit: { headers },
-  });
+  const transport = createClientTransport(config, key);
   const client = new Client(
     { name: `${name}-registry-generator`, version: "1.0.0" },
     { capabilities: {} },
@@ -159,7 +151,7 @@ async function main() {
       const tools = await fetchProviderTools(name, providerConfig);
       return {
         provider: name,
-        url: redactProviderUrl(providerConfig.url),
+        url: redactProviderUrl(providerConfig),
         generatedAt,
         toolCount: tools.length,
         fingerprint: fingerprint(tools),
@@ -170,6 +162,17 @@ async function main() {
 
   const entries = [];
   const failures = [];
+
+  if (args.merge) {
+    const current = await import(
+      `../dist/generated/tool-registry.js?merge=${Date.now()}`
+    );
+    for (const entry of Object.values(current.STATIC_TOOL_REGISTRY)) {
+      if (args.provider && entry.provider === args.provider) continue;
+      entries.push(entry);
+    }
+  }
+
   results.forEach((result, index) => {
     const [name] = providers[index];
     if (result.status === "fulfilled") {

@@ -67,6 +67,7 @@ async function main(): Promise<void> {
       const proxy = new MCPProxy(providerName, providerConfig, keyPool, detector, authInjector, {
         discoveryTimeoutMs: config.discoveryTimeoutMs,
         toolCacheTtlMs: config.toolCacheTtlMs,
+        consolidatedTools: config.consolidatedTools,
       })
       await proxy.start()
       if (process.env.MCP_ROTATOR_WARMUP === '1') {
@@ -82,6 +83,7 @@ async function main(): Promise<void> {
     const proxy = new MultiProxy(config.providers, {
       discoveryTimeoutMs: config.discoveryTimeoutMs,
       toolCacheTtlMs: config.toolCacheTtlMs,
+      consolidatedTools: config.consolidatedTools,
     })
     await proxy.start()
     // Opt-in background warmup: live-discover registry-miss providers without

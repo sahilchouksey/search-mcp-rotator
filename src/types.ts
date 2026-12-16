@@ -1,5 +1,6 @@
 export type RotationStrategy = 'round-robin' | 'priority' | 'random'
 export type AuthPattern = 'bearer' | 'queryparam' | 'customheader'
+export type TransportType = 'http' | 'stdio'
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error'
 export type CircuitBreakerState = 'CLOSED' | 'OPEN' | 'HALF_OPEN'
 
@@ -17,10 +18,15 @@ export interface ExhaustionPatternConfig {
 
 export interface ProviderConfig {
   enabled: boolean
-  url: string
-  authPattern: AuthPattern
-  headerName?: string        // for 'customheader'
-  queryParamName?: string    // for 'queryparam'
+  transport?: TransportType   // default 'http'
+  url?: string                // required for 'http'
+  authPattern?: AuthPattern   // required for 'http'
+  headerName?: string         // for 'customheader'
+  queryParamName?: string     // for 'queryparam'
+  command?: string            // required for 'stdio'
+  args?: string[]             // for 'stdio'
+  env?: Record<string, string> // extra env for 'stdio'
+  keyEnvVar?: string          // env var that receives the active key for 'stdio'
   keys: string[]
   strategy: RotationStrategy
   cooldownMs: number
@@ -32,6 +38,7 @@ export interface Config {
   providers: Record<string, ProviderConfig>
   discoveryTimeoutMs?: number
   toolCacheTtlMs?: number
+  consolidatedTools?: boolean  // When true, apply tool-definition diet to reduce context footprint
 }
 
 export interface KeyPoolStatus {

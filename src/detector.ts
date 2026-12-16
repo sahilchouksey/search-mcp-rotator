@@ -223,6 +223,24 @@ export const PROVIDER_EXHAUSTION_CONFIG = {
     hasRetryAfterHeader: false,
   },
 
+  citerocket: {
+    httpStatusCodes: [401, 403, 429],
+    jsonRpcErrorCodes: [],
+    messagePatterns: [
+      "invalid api key",
+      "unauthorized",
+      "route_not_found",
+      "credits exhausted",
+      "insufficient credits",
+      "payment required",
+      "rate limit",
+      "too many requests",
+      "quota",
+    ],
+    cooldownOverrides: { 401: YEAR_MS, 403: YEAR_MS },
+    hasRetryAfterHeader: true,
+  },
+
   parallel: {
     httpStatusCodes: [401, 402, 429],
     jsonRpcErrorCodes: [],
@@ -312,6 +330,8 @@ export class ExhaustionDetector {
         return this.isOlostepExhausted(error);
       case "dappier":
         return this.isDappierExhausted(error);
+      case "citerocket":
+        return this.isCiteRocketExhausted(error);
       case "parallel":
         return this.isParallelExhausted(error);
       default:
@@ -569,6 +589,25 @@ export class ExhaustionDetector {
         /Missing authentication/i,
       ]) || includesAny(lower, ["quota", "rate limit", "credits", "billing"])
     );
+  }
+
+  private isCiteRocketExhausted(error: ExhaustionError): boolean {
+    const status = getStatusCode(error);
+    const text = getLowerText(error);
+
+    if (status && [400, 404, 409, 422].includes(status)) return false;
+    if (status && [401, 403, 429].includes(status)) return true;
+
+    return includesAny(text, [
+      "invalid api key",
+      "unauthorized",
+      "credits exhausted",
+      "insufficient credits",
+      "payment required",
+      "rate limit",
+      "too many requests",
+      "quota",
+    ]);
   }
 
   private isParallelExhausted(error: ExhaustionError): boolean {

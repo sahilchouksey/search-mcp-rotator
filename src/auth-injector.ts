@@ -17,6 +17,10 @@ export class AuthInjector {
   inject(key: string, baseUrl: string): AuthInjectionResult {
     const headers: Record<string, string> = {}
     let url = baseUrl
+
+    if (!this.authPattern) {
+      throw new Error('authPattern required for http providers')
+    }
     
     switch (this.authPattern) {
       case 'bearer':
