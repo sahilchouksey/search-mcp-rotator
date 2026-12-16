@@ -65,4 +65,78 @@ assert.equal(
   "linkup x-ratelimit-reset is a seconds duration",
 );
 
+// CiteRocket's MCP server strips HTTP status/headers and returns only the body
+// text in content[0].text, so the detector must match the documented body text.
+const citeRocket = new ExhaustionDetector("citerocket");
+
+assert.equal(
+  citeRocket.isExhausted({
+    isError: true,
+    mcpResultText:
+      '{"error":"QPS limit exceeded - slow down or upgrade your plan","code":"QPS_LIMIT_EXCEEDED","qpsLimit":2}',
+  }),
+  true,
+  "citerocket should rotate on QPS_LIMIT_EXCEEDED 429 body",
+);
+
+assert.equal(
+  citeRocket.isExhausted({
+    isError: true,
+    mcpResultText: '{"error":"Invalid token"}',
+  }),
+  true,
+  "citerocket should rotate on invalid token 403 body",
+);
+
+assert.equal(
+  citeRocket.isExhausted({
+    isError: true,
+    mcpResultText: '{"error":"Missing Bearer token"}',
+  }),
+  true,
+  "citerocket should rotate on missing bearer token 401 body",
+);
+
+assert.equal(
+  citeRocket.isExhausted({
+    isError: true,
+    mcpResultText: '{"error":"q is required"}',
+  }),
+  false,
+  "citerocket should not rotate on input validation 400 body",
+);
+
+assert.equal(
+  citeRocket.isExhausted({
+    isError: true,
+    mcpResultText: "Error: fetch failed",
+  }),
+  false,
+  "citerocket should not rotate on transient fetch error",
+);
+
+assert.equal(
+  extractCooldown(
+    {
+      isError: true,
+      mcpResultText:
+        '{"error":"QPS limit exceeded - slow down or upgrade your plan","code":"QPS_LIMIT_EXCEEDED","qpsLimit":2}',
+    },
+    "citerocket",
+    60_000,
+  ),
+  1_000,
+  "citerocket QPS limit cooldown should be one second",
+);
+
+assert.equal(
+  extractCooldown(
+    { isError: true, mcpResultText: '{"error":"Invalid token"}' },
+    "citerocket",
+    60_000,
+  ),
+  365 * 24 * 60 * 60 * 1000,
+  "citerocket invalid token cooldown should be one year",
+);
+
 console.log("detector regression tests passed");

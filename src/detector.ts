@@ -228,8 +228,12 @@ export const PROVIDER_EXHAUSTION_CONFIG = {
     jsonRpcErrorCodes: [],
     messagePatterns: [
       "invalid api key",
+      "invalid token",
+      "missing bearer token",
       "unauthorized",
       "route_not_found",
+      "qps_limit_exceeded",
+      "qps limit exceeded",
       "credits exhausted",
       "insufficient credits",
       "payment required",
@@ -600,7 +604,11 @@ export class ExhaustionDetector {
 
     return includesAny(text, [
       "invalid api key",
+      "invalid token",
+      "missing bearer token",
       "unauthorized",
+      "qps_limit_exceeded",
+      "qps limit exceeded",
       "credits exhausted",
       "insufficient credits",
       "payment required",
@@ -746,6 +754,26 @@ export function extractCooldown(
   if (providerName === "dappier") {
     if (statusCode === 401) return YEAR_MS;
     if (includesAny(text, ["credits", "billing", "quota"])) return HOUR_MS;
+  }
+
+  if (providerName === "citerocket") {
+    // CiteRocket's MCP server returns only the HTTP body text, so status
+    // codes and Retry-After headers are not available here. Match its
+    // documented error contract instead.
+    if (includesAny(text, ["qps_limit_exceeded", "qps limit exceeded"])) {
+      // Free tier is 2 QPS with a token bucket that refills every second.
+      return 1000;
+    }
+    if (
+      includesAny(text, ["invalid token", "missing bearer token", "invalid api key"])
+    ) {
+      return YEAR_MS;
+    }
+    if (
+      includesAny(text, ["credits exhausted", "insufficient credits", "payment required"])
+    ) {
+      return HOUR_MS;
+    }
   }
 
   if (statusCode && config?.cooldownOverrides?.[statusCode]) {

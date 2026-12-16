@@ -578,7 +578,8 @@ export class MultiProxy {
       text.includes("networkerror") ||
       text.includes("econnreset") ||
       text.includes("etimedout") ||
-      text.includes("socket hang up")
+      text.includes("socket hang up") ||
+      text.includes("connection closed")
     );
   }
 
