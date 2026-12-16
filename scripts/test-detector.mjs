@@ -75,8 +75,8 @@ assert.equal(
     mcpResultText:
       '{"error":"QPS limit exceeded - slow down or upgrade your plan","code":"QPS_LIMIT_EXCEEDED","qpsLimit":2}',
   }),
-  true,
-  "citerocket should rotate on QPS_LIMIT_EXCEEDED 429 body",
+  false,
+  "citerocket QPS limit is account-wide; surface it instead of rotating keys",
 );
 
 assert.equal(
@@ -113,20 +113,6 @@ assert.equal(
   }),
   false,
   "citerocket should not rotate on transient fetch error",
-);
-
-assert.equal(
-  extractCooldown(
-    {
-      isError: true,
-      mcpResultText:
-        '{"error":"QPS limit exceeded - slow down or upgrade your plan","code":"QPS_LIMIT_EXCEEDED","qpsLimit":2}',
-    },
-    "citerocket",
-    60_000,
-  ),
-  1_000,
-  "citerocket QPS limit cooldown should be one second",
 );
 
 assert.equal(

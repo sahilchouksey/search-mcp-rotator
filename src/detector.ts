@@ -232,8 +232,6 @@ export const PROVIDER_EXHAUSTION_CONFIG = {
       "missing bearer token",
       "unauthorized",
       "route_not_found",
-      "qps_limit_exceeded",
-      "qps limit exceeded",
       "credits exhausted",
       "insufficient credits",
       "payment required",
@@ -607,8 +605,6 @@ export class ExhaustionDetector {
       "invalid token",
       "missing bearer token",
       "unauthorized",
-      "qps_limit_exceeded",
-      "qps limit exceeded",
       "credits exhausted",
       "insufficient credits",
       "payment required",
@@ -758,12 +754,10 @@ export function extractCooldown(
 
   if (providerName === "citerocket") {
     // CiteRocket's MCP server returns only the HTTP body text, so status
-    // codes and Retry-After headers are not available here. Match its
-    // documented error contract instead.
-    if (includesAny(text, ["qps_limit_exceeded", "qps limit exceeded"])) {
-      // Free tier is 2 QPS with a token bucket that refills every second.
-      return 1000;
-    }
+    // codes and Retry-After headers are not available here. QPS limits are
+    // account-wide and refill every second, so they are surfaced as a normal
+    // tool error rather than treated as key exhaustion. Match its documented
+    // auth/credit error contract instead.
     if (
       includesAny(text, ["invalid token", "missing bearer token", "invalid api key"])
     ) {
