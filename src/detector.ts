@@ -224,22 +224,31 @@ export const PROVIDER_EXHAUSTION_CONFIG = {
   },
 
   citerocket: {
-    httpStatusCodes: [401, 403, 429],
+    // QPS_LIMIT_EXCEEDED (429) is account-wide and refills in ~1s, so it is
+    // surfaced to the caller instead of rotating keys. 402 is the documented
+    // "Insufficient credits" response.
+    httpStatusCodes: [401, 402, 403],
     jsonRpcErrorCodes: [],
     messagePatterns: [
       "invalid api key",
       "invalid token",
       "missing bearer token",
       "unauthorized",
-      "route_not_found",
+      "insufficient credit",
+      "insufficient_credit",
+      "insufficient-credit",
       "credits exhausted",
-      "insufficient credits",
+      "credits_exhausted",
+      "credit exhausted",
+      "credit_exhausted",
+      "out of credits",
+      "no credits",
+      "no credit",
+      "credit balance",
       "payment required",
-      "rate limit",
-      "too many requests",
-      "quota",
+      "billing",
     ],
-    cooldownOverrides: { 401: YEAR_MS, 403: YEAR_MS },
+    cooldownOverrides: { 401: YEAR_MS, 402: HOUR_MS, 403: YEAR_MS },
     hasRetryAfterHeader: true,
   },
 
@@ -598,19 +607,29 @@ export class ExhaustionDetector {
     const text = getLowerText(error);
 
     if (status && [400, 404, 409, 422].includes(status)) return false;
-    if (status && [401, 403, 429].includes(status)) return true;
+    // 402 is CiteRocket's documented "Insufficient credits" response.
+    // 429 (QPS_LIMIT_EXCEEDED) is intentionally excluded: it is an
+    // account-wide rate limit that clears in ~1s, not key exhaustion.
+    if (status && [401, 402, 403].includes(status)) return true;
 
     return includesAny(text, [
       "invalid api key",
       "invalid token",
       "missing bearer token",
       "unauthorized",
+      "insufficient credit",
+      "insufficient_credit",
+      "insufficient-credit",
       "credits exhausted",
-      "insufficient credits",
+      "credits_exhausted",
+      "credit exhausted",
+      "credit_exhausted",
+      "out of credits",
+      "no credits",
+      "no credit",
+      "credit balance",
       "payment required",
-      "rate limit",
-      "too many requests",
-      "quota",
+      "billing",
     ]);
   }
 
@@ -764,7 +783,21 @@ export function extractCooldown(
       return YEAR_MS;
     }
     if (
-      includesAny(text, ["credits exhausted", "insufficient credits", "payment required"])
+      includesAny(text, [
+        "insufficient credit",
+        "insufficient_credit",
+        "insufficient-credit",
+        "credits exhausted",
+        "credits_exhausted",
+        "credit exhausted",
+        "credit_exhausted",
+        "out of credits",
+        "no credits",
+        "no credit",
+        "credit balance",
+        "payment required",
+        "billing",
+      ])
     ) {
       return HOUR_MS;
     }
