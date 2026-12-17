@@ -297,27 +297,29 @@ Every tool call accepts an optional `strategy` parameter:
 ## Architecture
 
 ```
-MCP Client (OpenCode / Pi / etc.)
-        │  stdio transport
-        ▼
-┌─────────────────────────┐
-│   Search MCP Rotator    │
-│   (local stdio proxy)   │
-│                         │
-│  KeyPool [k1, k2, k3]  │
-│  activeIdx = 0          │
-│  degraded: Map          │
-│                         │
-│  1. pick active key     │
-│  2. inject into request │
-│  3. forward upstream    │
-│  4. on rate-limit:      │
-│     mark degraded       │
-│     rotate key, retry   │
-└─────────────────────────┘
-        │  HTTP (Streamable HTTP) or stdio (child process)
-        ▼
-  Remote or local MCP Provider
+      MCP Client (OpenCode / Pi / etc.)
+                      │ stdio transport
+                      ▼
+┌───────────────────────────────────────────┐
+│  Search MCP Rotator — local stdio proxy   │
+│                                           │
+│ KeyPool per provider [k1, k2, k3, ...]    │
+│ activeIdx = 0   degraded: Map<key, until> │
+│                                           │
+│ 1. pick active key (round-robin/priority) │
+│ 2. inject key: bearer / queryparam /      │
+│    customheader / stdio env (keyEnvVar)   │
+│ 3. forward upstream (HTTP or child stdio) │
+│ 4. on rate-limit: mark degraded, rotate   │
+│    key, retry — invisible to the client   │
+│                                           │
+│ 10 providers: exa, firecrawl, tavily,     │
+│ linkup, brightdata, olostep, dappier,     │
+│ parallel, citerocket, apify               │
+└───────────────────────────────────────────┘
+                      │ HTTP (Streamable HTTP) or stdio (child process)
+                      ▼
+        Remote or local MCP Provider
 ```
 
 ---
