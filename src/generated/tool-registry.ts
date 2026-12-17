@@ -9,9 +9,7768 @@ export interface StaticProviderToolRegistryEntry {
   tools: Tool[];
 }
 
-export const STATIC_TOOL_REGISTRY_GENERATED_AT = "2026-12-16T11:47:19.662Z";
+export const STATIC_TOOL_REGISTRY_GENERATED_AT = "2026-12-17T12:11:41.637Z";
 
 export const STATIC_TOOL_REGISTRY: Record<string, StaticProviderToolRegistryEntry> = {
+  "apify": {
+    "provider": "apify",
+    "url": "https://mcp.apify.com/?tools=actors,docs,runs,storage,tasks,schedules,builds,versions,api,apify/web-search,apify/web-fetch,apify/rag-web-browser,report-problem,get-actor-list&telemetry-enabled=false",
+    "generatedAt": "2026-12-17T12:11:41.637Z",
+    "toolCount": 47,
+    "fingerprint": "eb5d71fbc3ebce2c5ca611f8b17fdef1280fc8d5d33b76ef6809341e42b0a092",
+    "tools": [
+      {
+        "name": "abort-actor-run",
+        "title": "Abort Actor run",
+        "description": "Abort an Actor run that is currently starting or running.\nFor runs with status SUCCEEDED, FAILED, ABORTING, ABORTED, or TIMED-OUT, this call has no effect.\nThe results will include the updated run details after the abort request.\n\nUSAGE:\n- Use when you need to stop a run that is taking too long or misconfigured.\n\nUSAGE EXAMPLES:\n- user_input: Abort run y2h7sK3Wc\n- user_input: Gracefully abort run y2h7sK3Wc",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 17,
+              "description": "The ID of the Actor run to abort."
+            },
+            "gracefully": {
+              "description": "If true, the Actor run will abort gracefully with a 30-second timeout.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "runId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "description": "Actor run ID"
+            },
+            "apifyConsoleUrl": {
+              "type": "string",
+              "description": "Personalized Apify Console link to the run; present only for Console sessions"
+            },
+            "actorId": {
+              "type": "string",
+              "description": "Stable Apify Actor ID from the run record"
+            },
+            "actorName": {
+              "type": "string",
+              "description": "\"username/actor-name\""
+            },
+            "status": {
+              "type": "string",
+              "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+            },
+            "statusMessage": {
+              "type": "string",
+              "description": "Pass-through from Apify run.statusMessage"
+            },
+            "exitCode": {
+              "type": "number",
+              "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+            },
+            "startedAt": {
+              "type": "string",
+              "description": "ISO timestamp when the run started"
+            },
+            "finishedAt": {
+              "type": "string",
+              "description": "ISO timestamp when the run finished (terminal states only)"
+            },
+            "stats": {
+              "type": "object",
+              "description": "Run statistics",
+              "properties": {
+                "runTimeSecs": {
+                  "type": "number"
+                },
+                "computeUnits": {
+                  "type": "number"
+                },
+                "memMaxBytes": {
+                  "type": "number"
+                }
+              }
+            },
+            "storages": {
+              "type": "object",
+              "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+              "properties": {
+                "datasets": {
+                  "type": "object",
+                  "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                  "properties": {
+                    "default": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Dataset ID"
+                        },
+                        "apifyConsoleUrl": {
+                          "type": "string",
+                          "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "itemCount": {
+                          "type": "number"
+                        },
+                        "inflatedBytes": {
+                          "type": "number",
+                          "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                        },
+                        "fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "default"
+                  ],
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "keyValueStores": {
+                  "type": "object",
+                  "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                  "properties": {
+                    "default": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Key-value store ID"
+                        },
+                        "apifyConsoleUrl": {
+                          "type": "string",
+                          "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "keyCount": {
+                          "type": "number",
+                          "description": "Total number of keys (omitted when truncated)"
+                        },
+                        "keys": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Up to 50 key names"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "default"
+                  ],
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Links to the run's results, keyed by the names the Actor gives its outputs. Links to the default dataset and key-value store open without a token. Absent when the Actor defines no outputs, and in abort responses."
+            },
+            "tip": {
+              "type": "object",
+              "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "info",
+                    "warning"
+                  ],
+                  "description": "Omitted when the Actor wrote an unrecognized level"
+                },
+                "recommendedActorId": {
+                  "type": "string",
+                  "description": "Apify Actor ID the tip recommends, when it names one"
+                },
+                "caveat": {
+                  "type": "string",
+                  "description": "Present when this session cannot run the Actor the tip recommends"
+                }
+              },
+              "required": [
+                "message"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "description": "Past-tense summary of the run state"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One primary follow-up action with identifiers interpolated"
+            }
+          },
+          "required": [
+            "runId",
+            "actorId",
+            "status",
+            "storages",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Abort Actor run",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "apify--rag-web-browser",
+        "title": "apify/rag-web-browser",
+        "icons": [
+          {
+            "src": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/3ox4R101TgZz67sLr/SGmCeTBVS4pdLKrXM-2815986.png",
+            "mimeType": "image/png"
+          }
+        ],
+        "description": "Use this tool for generic web content: it searches the web by query and returns the text of the top results.\nThis tool scrapes the data itself - it does NOT just find tools.\nExample: {\"method\":\"GET\",\"path\":\"/search\",\"query\":{\"query\":\"latest AI agent payment protocols\",\"maxResults\":3}}\nIf query is a URL, the tool fetches that page instead of searching.\n\nExamples of when to use:\n- General questions answered by web pages (e.g., \"What's the weather in Prague?\", \"Latest news about the EU AI Act\", \"How does HTTP/3 work?\")\n\nFor detailed data from a specific platform (e.g. Amazon products with prices, Instagram posts, Google Maps places with ratings), a specialized Actor from the Apify Store returns complete, structured results; this tool returns page text only.\n\nmulti-tenant: requests are charged per event and start no run in your account.\nThe request is sent once, with no retries and without following redirects. A JSON, text, or XML response body is returned as text, cut at 262144 bytes; other content types are not returned.\nUse this tool instead of the \"send-server-actor-request\" if user requests this specific Actor.\n\nOperations:\n- GET /search [query:string required, maxResults:integer, outputFormats:array, serpProxyGroup:string, serpMaxRetries:integer, +6 more]: Queries Google Search, scrapes the top N pages from the results, and returns their cleaned content as Markdown for further processing by an LLM. If the `query` parameter is a URL, the Actor fetches only that URL instead of performing a search.\nfetch-actor-details with {\"actor\":\"apify/rag-web-browser\",\"output\":{\"serverInterface\":\"GET /search\"}} returns one operation in full.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "default": "GET",
+              "type": "string",
+              "enum": [
+                "GET"
+              ],
+              "description": "HTTP method of the operation."
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The path of an operation listed in the description. Replace each {name} with its value."
+            },
+            "query": {
+              "description": "Query parameters of the operation, by name. A boolean is sent as true or false, and an array as a repeated parameter (name=a&name=b), or comma-joined (name=a,b) where the operation documents the parameter so. Added to a query string in the path.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "actorId": {
+              "type": "string",
+              "description": "Actor ID"
+            },
+            "actorName": {
+              "type": "string",
+              "description": "Actor full name (username/name)"
+            },
+            "interface": {
+              "type": "string",
+              "enum": [
+                "server"
+              ],
+              "description": "The Actor interface used: its Actor Server"
+            },
+            "tenancy": {
+              "type": "string",
+              "enum": [
+                "single-tenant",
+                "multi-tenant"
+              ],
+              "description": "single-tenant: a run of the Actor in your account served the request; multi-tenant: a run of the Actor's owner did, charged per event"
+            },
+            "method": {
+              "type": "string",
+              "description": "HTTP method sent"
+            },
+            "path": {
+              "type": "string",
+              "description": "Path sent, with its query"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status received"
+            },
+            "contentType": {
+              "type": "string",
+              "description": "Content-Type of the response; absent when it had none"
+            },
+            "body": {
+              "type": "string",
+              "description": "Response body as text; empty when the response had none; its start when truncated; absent when omitted"
+            },
+            "bytes": {
+              "type": "integer",
+              "description": "Size of the body received in bytes, after decompression"
+            },
+            "bodyTruncated": {
+              "type": "boolean",
+              "const": true,
+              "description": "The response body is longer than the limit; body holds its start"
+            },
+            "bodyOmitted": {
+              "type": "boolean",
+              "const": true,
+              "description": "The response arrived, but its body was not returned"
+            },
+            "reason": {
+              "type": "string",
+              "description": "Why the response body was omitted"
+            },
+            "location": {
+              "type": "string",
+              "description": "Location header of a redirect, which is not followed"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Readable summary of the HTTP response"
+            },
+            "errorMessage": {
+              "type": "string",
+              "description": "The error string of a JSON {\"error\": ...} error body; other error bodies are only in body"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "What to do next: where to correct the request, why the Actor Server refused it, or what to tell the user"
+            },
+            "usageNotice": {
+              "type": "string",
+              "description": "Present when the account is close to its monthly usage limit: what the user can do before runs get blocked. Pass it on to the user."
+            }
+          },
+          "required": [
+            "actorId",
+            "actorName",
+            "interface",
+            "tenancy",
+            "method",
+            "path",
+            "status",
+            "summary"
+          ],
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "body",
+                "bytes"
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "bodyOmitted",
+                "reason"
+              ]
+            }
+          ]
+        },
+        "annotations": {
+          "title": "apify/rag-web-browser",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "apify--web-fetch",
+        "title": "apify/web-fetch",
+        "icons": [
+          {
+            "src": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/ZscMwFR5H7eCtWtyh-actor-a6Sqhlnt4touIHTub-UvwxrvFGCH-ZscMwFR5H7eCtWtyh-actor-oK4fp52ayRqNayFTw-n7k1Ktjufz-Page_scrape",
+            "mimeType": "image/png"
+          }
+        ],
+        "description": "Fetches one URL and returns its content as a JSON object with a field per requested format, plus metadata such as the final URL, HTTP status, content type and page title.\nformats selects markdown, html, text, links (a deduplicated list) or raw (the original bytes); when omitted, an HTML or PDF page comes back as markdown, other text as text and binary content as raw.\nThe page is fetched without running JavaScript unless wait is set, which renders it in a real browser and waits the given milliseconds for late-loaded content; a rendered request is slower. The Actor handles common bot protection and rate limits, so it also retrieves pages where a plain HTTP fetch is blocked.\nUse it when the user gives a URL and wants its content, data or links, or an answer that requires reading that page.\nIt does not search the web; it needs a URL. To find pages by query, use apify--web-search.\nExample: {\"method\":\"GET\",\"path\":\"/\",\"query\":{\"url\":\"https://example.com\",\"formats\":[\"markdown\"]}}\n\nmulti-tenant: requests are charged per event and start no run in your account.\nThe request is sent once, with no retries and without following redirects. A JSON, text, or XML response body is returned as text, cut at 262144 bytes; other content types are not returned.\nUse this tool instead of the \"send-server-actor-request\" if user requests this specific Actor.\n\nOperations:\n- GET / [url:string required, formats:array, unwrap:boolean, headers:string, wait:integer]: Fetch a URL.\n- POST / {url:string required, formats:array, unwrap:boolean, headers:object, wait:integer}: Fetch a URL.\nfetch-actor-details with {\"actor\":\"apify/web-fetch\",\"output\":{\"serverInterface\":\"GET /\"}} returns one operation in full.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": [
+                "GET",
+                "POST"
+              ],
+              "description": "HTTP method of the operation."
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Always \"/\"."
+            },
+            "query": {
+              "description": "url (required; http(s) only - for any other scheme, such as ftp:, tell the user this tool cannot fetch it rather than substituting a different URL), formats (array of markdown, html, text, links, raw), unwrap (boolean; returns the first producible format as the response body instead of a JSON object), headers (extra request headers as a JSON string), wait (milliseconds, 1 to 60000; renders the page in a real browser and waits for late-loaded content).",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "body": {
+              "description": "The JSON request body, sent as application/json. Not allowed with GET.",
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/properties/body"
+                  }
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "method",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "actorId": {
+              "type": "string",
+              "description": "Actor ID"
+            },
+            "actorName": {
+              "type": "string",
+              "description": "Actor full name (username/name)"
+            },
+            "interface": {
+              "type": "string",
+              "enum": [
+                "server"
+              ],
+              "description": "The Actor interface used: its Actor Server"
+            },
+            "tenancy": {
+              "type": "string",
+              "enum": [
+                "single-tenant",
+                "multi-tenant"
+              ],
+              "description": "single-tenant: a run of the Actor in your account served the request; multi-tenant: a run of the Actor's owner did, charged per event"
+            },
+            "method": {
+              "type": "string",
+              "description": "HTTP method sent"
+            },
+            "path": {
+              "type": "string",
+              "description": "Path sent, with its query"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status received"
+            },
+            "contentType": {
+              "type": "string",
+              "description": "Content-Type of the response; absent when it had none"
+            },
+            "body": {
+              "type": "string",
+              "description": "Response body as text; empty when the response had none; its start when truncated; absent when omitted"
+            },
+            "bytes": {
+              "type": "integer",
+              "description": "Size of the body received in bytes, after decompression"
+            },
+            "bodyTruncated": {
+              "type": "boolean",
+              "const": true,
+              "description": "The response body is longer than the limit; body holds its start"
+            },
+            "bodyOmitted": {
+              "type": "boolean",
+              "const": true,
+              "description": "The response arrived, but its body was not returned"
+            },
+            "reason": {
+              "type": "string",
+              "description": "Why the response body was omitted"
+            },
+            "location": {
+              "type": "string",
+              "description": "Location header of a redirect, which is not followed"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Readable summary of the HTTP response"
+            },
+            "errorMessage": {
+              "type": "string",
+              "description": "The error string of a JSON {\"error\": ...} error body; other error bodies are only in body"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "What to do next: where to correct the request, why the Actor Server refused it, or what to tell the user"
+            },
+            "usageNotice": {
+              "type": "string",
+              "description": "Present when the account is close to its monthly usage limit: what the user can do before runs get blocked. Pass it on to the user."
+            }
+          },
+          "required": [
+            "actorId",
+            "actorName",
+            "interface",
+            "tenancy",
+            "method",
+            "path",
+            "status",
+            "summary"
+          ],
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "body",
+                "bytes"
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "bodyOmitted",
+                "reason"
+              ]
+            }
+          ]
+        },
+        "annotations": {
+          "title": "apify/web-fetch",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "apify--web-search",
+        "title": "apify/web-search",
+        "icons": [
+          {
+            "src": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/ZscMwFR5H7eCtWtyh-actor-yD95d01y3SlKrPqQ7-wOPexvtuUX-web-search-icon.svg.png",
+            "mimeType": "image/png"
+          }
+        ],
+        "description": "Runs one web search and returns one page of organic results as JSON: title, URL, snippet and position of each result, with publication date, publisher and sublinks when the search engine provides them.\nprovider picks google (the default) or duckduckgo; maxResults caps the results, and omitting it returns the whole page, about 10; countryCode and languageCode localize the ranking; dateFrom and dateTo (YYYY-MM-DD) bound the publication date; allowedDomains and blockedDomains (up to 10 hostnames each, subdomains included) restrict or exclude sites.\nUse it when the user wants links to choose from, wants to know which pages exist for a topic, or asks a question that a result title or snippet answers.\nIt does not fetch page content; it returns links and snippets only. To read a result page, use apify--web-fetch.\nExample: {\"method\":\"GET\",\"path\":\"/\",\"query\":{\"query\":\"latest AI agent payment protocols\",\"maxResults\":5}}\n\nmulti-tenant: requests are charged per event and start no run in your account.\nThe request is sent once, with no retries and without following redirects. A JSON, text, or XML response body is returned as text, cut at 262144 bytes; other content types are not returned.\nUse this tool instead of the \"send-server-actor-request\" if user requests this specific Actor.\n\nOperations:\n- GET / [query:string required, provider:string, languageCode:string, countryCode:string, location:string, +5 more]: Run a search.\n- POST / {query:string required, provider:string, languageCode:string, countryCode:string, location:string, +5 more}: Run a search.\nfetch-actor-details with {\"actor\":\"apify/web-search\",\"output\":{\"serverInterface\":\"GET /\"}} returns one operation in full.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": [
+                "GET",
+                "POST"
+              ],
+              "description": "HTTP method of the operation."
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Always \"/\"."
+            },
+            "query": {
+              "description": "query (required; operators such as site: pass through unchecked), provider (google, the default, or duckduckgo), maxResults (integer; omitted returns the whole page), languageCode (ISO 639-1, such as en or pt-BR), countryCode (ISO 3166-1 alpha-2, such as US or CZ), location (a place name, google only), dateFrom and dateTo (YYYY-MM-DD), allowedDomains and blockedDomains (arrays of up to 10 hostnames).",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "body": {
+              "description": "The JSON request body, sent as application/json. Not allowed with GET.",
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/properties/body"
+                  }
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "method",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "actorId": {
+              "type": "string",
+              "description": "Actor ID"
+            },
+            "actorName": {
+              "type": "string",
+              "description": "Actor full name (username/name)"
+            },
+            "interface": {
+              "type": "string",
+              "enum": [
+                "server"
+              ],
+              "description": "The Actor interface used: its Actor Server"
+            },
+            "tenancy": {
+              "type": "string",
+              "enum": [
+                "single-tenant",
+                "multi-tenant"
+              ],
+              "description": "single-tenant: a run of the Actor in your account served the request; multi-tenant: a run of the Actor's owner did, charged per event"
+            },
+            "method": {
+              "type": "string",
+              "description": "HTTP method sent"
+            },
+            "path": {
+              "type": "string",
+              "description": "Path sent, with its query"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status received"
+            },
+            "contentType": {
+              "type": "string",
+              "description": "Content-Type of the response; absent when it had none"
+            },
+            "body": {
+              "type": "string",
+              "description": "Response body as text; empty when the response had none; its start when truncated; absent when omitted"
+            },
+            "bytes": {
+              "type": "integer",
+              "description": "Size of the body received in bytes, after decompression"
+            },
+            "bodyTruncated": {
+              "type": "boolean",
+              "const": true,
+              "description": "The response body is longer than the limit; body holds its start"
+            },
+            "bodyOmitted": {
+              "type": "boolean",
+              "const": true,
+              "description": "The response arrived, but its body was not returned"
+            },
+            "reason": {
+              "type": "string",
+              "description": "Why the response body was omitted"
+            },
+            "location": {
+              "type": "string",
+              "description": "Location header of a redirect, which is not followed"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Readable summary of the HTTP response"
+            },
+            "errorMessage": {
+              "type": "string",
+              "description": "The error string of a JSON {\"error\": ...} error body; other error bodies are only in body"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "What to do next: where to correct the request, why the Actor Server refused it, or what to tell the user"
+            },
+            "usageNotice": {
+              "type": "string",
+              "description": "Present when the account is close to its monthly usage limit: what the user can do before runs get blocked. Pass it on to the user."
+            }
+          },
+          "required": [
+            "actorId",
+            "actorName",
+            "interface",
+            "tenancy",
+            "method",
+            "path",
+            "status",
+            "summary"
+          ],
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "body",
+                "bytes"
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "bodyOmitted",
+                "reason"
+              ]
+            }
+          ]
+        },
+        "annotations": {
+          "title": "apify/web-search",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "apify-api-details",
+        "title": "Get Apify API operation details",
+        "description": "Get the Apify API operations on a path: for each method, its description, path and query\nparameters, and the JSON schema of its request body. Find the path with apify-api-search.\nGive a method to get only that operation, for example {\"path\": \"/v2/datasets/abc\", \"method\": \"PUT\"}.\n\nUSAGE:\n- Use before calling an operation, to pass the right parameters and body.\n\nUSAGE EXAMPLES:\n- user_input: What parameters does the dataset items operation take?\n- user_input: How do I update a webhook through the API?",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The API path, as a template such as /v2/datasets/{datasetId} or with its values in it, such as /v2/datasets/abc. datasets/abc, v2/datasets/abc, and /v2/datasets/abc are the same."
+            },
+            "method": {
+              "description": "HTTP method of the operation. Omit it to get every operation on the path.",
+              "type": "string",
+              "enum": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ]
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "operations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "description": "HTTP method"
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "Path template; each {name} is a path parameter"
+                  },
+                  "summary": {
+                    "type": "string",
+                    "description": "What the operation does"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Full description from the API reference"
+                  },
+                  "parameters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "Parameter name"
+                        },
+                        "in": {
+                          "type": "string",
+                          "enum": [
+                            "path",
+                            "query"
+                          ],
+                          "description": "Where the parameter goes"
+                        },
+                        "isRequired": {
+                          "type": "boolean",
+                          "description": "Whether the parameter is required"
+                        },
+                        "description": {
+                          "type": "string",
+                          "description": "What the parameter does"
+                        },
+                        "schema": {
+                          "type": "object",
+                          "description": "JSON schema of the value"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "in",
+                        "isRequired"
+                      ]
+                    },
+                    "description": "Path and query parameters"
+                  },
+                  "requestBody": {
+                    "type": "object",
+                    "properties": {
+                      "isRequired": {
+                        "type": "boolean",
+                        "description": "Whether the body is required"
+                      },
+                      "schema": {
+                        "type": "object",
+                        "description": "JSON schema of the body, sent as JSON"
+                      }
+                    },
+                    "required": [
+                      "isRequired",
+                      "schema"
+                    ],
+                    "description": "Only when the operation takes a body"
+                  }
+                },
+                "required": [
+                  "method",
+                  "path",
+                  "summary",
+                  "description",
+                  "parameters"
+                ]
+              },
+              "description": "The operations on the path, or only the one with the given method"
+            }
+          },
+          "required": [
+            "operations"
+          ]
+        },
+        "annotations": {
+          "title": "Get Apify API operation details",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "apify-api-read",
+        "title": "Read Apify API",
+        "description": "Send a GET request to the Apify API at a path, such as /v2/actor-runs/abc.\nA GET to the synchronous run endpoints is refused. Run an Actor with call-actor.\nA proxy to the Apify API, like apify api in the Apify CLI; the server adds the host and the API token.\nWrite the path as actors, v2/actors, or /v2/actors, with its values in it.\nA name is written username~name, or ~name for one you own, as in /v2/actors/~my-actor.\nwaitForFinish above 45 seconds outlasts the usual 60-second tool-call timeout.\nFind the path with apify-api-search.\nGet the operation's query parameters first with apify-api-details and method GET.\nReturns the parsed response body, JSON with its data wrapper included: integers above 2^53 can\nlose precision. A body over 262144 bytes is not returned.\n\nExample call: {\"path\": \"/v2/webhook-dispatches\", \"query\": {\"limit\": 10, \"desc\": true}}\n\nUSAGE:\n- Use for data no dedicated tool returns, such as webhooks, usage, and limits.\n\nUSAGE EXAMPLES:\n- user_input: List the webhooks on my account\n- user_input: How much of my monthly usage have I spent?",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The API path with its values in it: actors, v2/actors, and /v2/actors are the same. A name is written username~name, or ~name for one you own, as in /v2/actors/~my-actor. A query string written into the path is sent too."
+            },
+            "query": {
+              "description": "Query parameters, by name, for example {\"limit\": 10}. An array is sent comma-separated. Added to a query string in the path.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string",
+              "description": "HTTP method"
+            },
+            "path": {
+              "type": "string",
+              "description": "Request path as it was sent"
+            },
+            "statusCode": {
+              "type": "integer",
+              "description": "HTTP status code"
+            },
+            "contentType": {
+              "type": "string",
+              "description": "Content-Type of the response"
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Response body: parsed JSON, text, or null for an empty or binary body, or for a write response over the inline limit"
+            }
+          },
+          "required": [
+            "method",
+            "path",
+            "statusCode",
+            "data"
+          ]
+        },
+        "annotations": {
+          "title": "Read Apify API",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "apify-api-search",
+        "title": "Search Apify API",
+        "description": "Search the Apify API reference for operations by keywords. Returns each operation's method, path\ntemplate, summary, and link to the API reference.\nAfter finding an operation, get its parameters with apify-api-details by its method and path, then call it with apify-api-read for a GET or apify-api-write for a POST, PUT, PATCH, or DELETE.\nTo call an operation, fill its path template with real values: /v2/datasets/{datasetId}/items\nbecomes /v2/datasets/abc/items. A name is written username~name, or ~name for one you own, as in\n/v2/actors/~my-actor.\nPrefer a dedicated Apify tool when one does what the user asks.\n\nUSAGE:\n- Use when no dedicated tool does what the user asks and the Apify API might.\n\nUSAGE EXAMPLES:\n- user_input: Did my webhooks deliver their last calls?\n- user_input: What is my monthly spending limit?",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Keywords for what the operation does, for example \"list webhooks\" or \"update dataset\"."
+            },
+            "limit": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "description": "Maximum number of operations to return. Default is 10. Maximum is 20."
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "operations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "description": "HTTP method"
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "Path template; each {name} is a path parameter"
+                  },
+                  "summary": {
+                    "type": "string",
+                    "description": "What the operation does"
+                  },
+                  "docsUrl": {
+                    "type": "string",
+                    "description": "The operation's page in the API reference"
+                  }
+                },
+                "required": [
+                  "method",
+                  "path",
+                  "summary",
+                  "docsUrl"
+                ]
+              }
+            }
+          },
+          "required": [
+            "operations"
+          ]
+        },
+        "annotations": {
+          "title": "Search Apify API",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "apify-api-write",
+        "title": "Write Apify API",
+        "description": "Send a POST, PUT, PATCH, or DELETE request to the Apify API at a path, such as /v2/datasets/abc.\nA proxy to the Apify API, like apify api in the Apify CLI; the server adds the host and the API token.\nWrite the path as actors, v2/actors, or /v2/actors, with its values in it.\nA name is written username~name, or ~name for one you own, as in /v2/actors/~my-actor.\nwaitForFinish above 45 seconds outlasts the usual 60-second tool-call timeout.\nFind the path with apify-api-search.\nGet the operation's parameters and body schema first with apify-api-details and the method.\nSynchronous runs also outlast the 60-second tool-call timeout, so prefer asynchronous runs.\nThe request is sent once and applies at once.\nReturns the parsed response body, JSON with its data wrapper included: integers above 2^53 can\nlose precision. A body over 262144 bytes is not returned.\n\nExample call: {\"path\": \"/v2/datasets/abc\", \"method\": \"PUT\", \"body\": {\"name\": \"leads-2026\"}}\n\nUSAGE:\n- Use to change something no dedicated tool changes, such as a dataset's name or a webhook.\n- Change only what the user asked for.\n\nUSAGE EXAMPLES:\n- user_input: Rename my dataset to leads-2026\n- user_input: Add a webhook that calls https://example.com/hook when a run of my-actor fails",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The API path with its values in it: actors, v2/actors, and /v2/actors are the same. A name is written username~name, or ~name for one you own, as in /v2/actors/~my-actor. A query string written into the path is sent too."
+            },
+            "method": {
+              "description": "HTTP method: POST, PUT, PATCH, or DELETE. Omit it only when the path has one method in the API spec.",
+              "type": "string",
+              "enum": [
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ]
+            },
+            "query": {
+              "description": "Query parameters, by name, for example {\"limit\": 10}. An array is sent comma-separated. Added to a query string in the path.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "body": {
+              "description": "The request body: a JSON object or array, sent as JSON.",
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/properties/body"
+                  }
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string",
+              "description": "HTTP method"
+            },
+            "path": {
+              "type": "string",
+              "description": "Request path as it was sent"
+            },
+            "statusCode": {
+              "type": "integer",
+              "description": "HTTP status code"
+            },
+            "contentType": {
+              "type": "string",
+              "description": "Content-Type of the response"
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Response body: parsed JSON, text, or null for an empty or binary body, or for a write response over the inline limit"
+            }
+          },
+          "required": [
+            "method",
+            "path",
+            "statusCode",
+            "data"
+          ]
+        },
+        "annotations": {
+          "title": "Write Apify API",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "build-actor",
+        "title": "Build Actor",
+        "description": "Build an Actor version on the Apify platform and wait a bounded time for the build to finish.\nReturns the build (id, actorId, buildNumber, status, startedAt, finishedAt) and a summary with one next step.\nUse after the Actor's source changed so runs pick up the new code. If the build is still running when the wait ends, check it with get-actor-build.\n\nUSAGE:\n- Use to rebuild an Actor after changing its source.\n- Use to build a specific version and tag it, for example as latest.\n\nUSAGE EXAMPLES:\n- user_input: Rebuild my-actor\n- user_input: Build version 0.2 of john/my-actor and tag it latest",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The Actor to build: its ID, its name (resolved against your own Actors), or its full name as username/name or username~name."
+            },
+            "versionNumber": {
+              "description": "Version to build in MAJOR.MINOR form; defaults to the only version when the Actor has exactly one",
+              "type": "string"
+            },
+            "tag": {
+              "description": "Build tag to assign, for example latest",
+              "type": "string"
+            },
+            "useCache": {
+              "default": true,
+              "description": "Reuse the Docker layer cache from the previous build",
+              "type": "boolean"
+            },
+            "waitSecs": {
+              "default": 30,
+              "description": "Maximum seconds to wait for the build to reach a terminal state (SUCCEEDED, FAILED, ABORTED, TIMED-OUT). 0 starts the build and returns right away. Cap: 45. Default: 30.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 45
+            }
+          },
+          "required": [
+            "actor"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "build": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Build ID"
+                },
+                "actorId": {
+                  "type": "string",
+                  "description": "ID of the Actor the build belongs to"
+                },
+                "buildNumber": {
+                  "type": "string",
+                  "description": "Build number, e.g. 0.1.12"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Build status, e.g. RUNNING, SUCCEEDED, FAILED"
+                },
+                "startedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO timestamp"
+                },
+                "finishedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO timestamp; null while the build is running"
+                },
+                "apifyConsoleUrl": {
+                  "type": "string",
+                  "description": "Personalized Apify Console link to the build; present only for Console sessions"
+                }
+              },
+              "required": [
+                "id",
+                "actorId",
+                "buildNumber",
+                "status",
+                "startedAt",
+                "finishedAt"
+              ]
+            }
+          },
+          "required": [
+            "build"
+          ]
+        },
+        "annotations": {
+          "title": "Build Actor",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "call-actor",
+        "title": "Call Actor",
+        "description": "Start a batch run of an Actor with an input. Results go to the run's dataset.\n\nWORKFLOW:\n1. Use fetch-actor-details to get the Actor's input schema\n2. Call this tool with the actor name and proper input based on the schema\n\nIf the actor name is not in \"username/name\" format, use search-actors to resolve the correct Actor first.\n\nAn MCP server Actor with no input schema is not run here; call-actor-mcp-tool calls its MCP tools.\n\nFor Server Actors (Actors with an HTTP API):\n- This tool starts a batch run and stores the results in a dataset; use it when you need batch results\n- For one or a few results, send-server-actor-request returns them in the HTTP response, without a batch run\n- fetch-actor-details with output={ serverInterface: true } lists its HTTP operations\n\nIMPORTANT:\n- Waits up to waitSecs (default 30s) for completion; returns run status, storage IDs and any output links, and with waitSecs > 0 also reports dataset field metadata\n- Use get-dataset-items with the datasetId to fetch results; non-terminal runs include a nextStep with polling instructions\n\nThere are two ways to use an Actor:\n1. Its dedicated tool, when the session has one: a Server Actor's tool sends one HTTP request to its API, an MCP server Actor's tools call its MCP server, and any other Actor's tool starts a run.\n2. The generic call-actor tool: starts a run of any Actor and stores the results in a dataset.\n\nUSAGE:\n- Prefer the dedicated tool when the session has one for the Actor\n- call-actor runs an Actor that has no dedicated tool, and batch work whose results belong in a dataset.\n\n- Use `waitSecs` (0–45) to control how long to wait. Default 30s returns results for fast actors. Use `waitSecs: 0` to start and return immediately for long-running actors.\n\nEXAMPLES:\n- user_input: Get instagram posts using apify/instagram-scraper",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actor": {
+              "type": "string",
+              "maxLength": 256,
+              "description": "The Actor to call: its ID, or its name in the \"username/name\" form (e.g., \"apify/rag-web-browser\")."
+            },
+            "input": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true,
+              "description": "The input JSON to pass to the Actor. Required."
+            },
+            "waitSecs": {
+              "description": "Seconds to wait for completion (0–45, default 30). Returns with current run status if not terminal within waitSecs.",
+              "default": 30,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 45
+            },
+            "callOptions": {
+              "description": "Optional run config: memory (MB), timeout (s), build, maxItems (pay-per-result cap), maxTotalChargeUsd (pay-per-event cap).",
+              "type": "object",
+              "properties": {
+                "memory": {
+                  "description": "Memory per run in MB. Power of 2 from 128 to 32768.\nThe account memory limit covers all running Actor runs and builds; a run that would exceed it is rejected.",
+                  "type": "number",
+                  "minimum": 128,
+                  "maximum": 32768
+                },
+                "timeout": {
+                  "description": "Maximum runtime for the Actor in seconds. After this time elapses, the Actor will be automatically terminated.\nUse 0 for infinite timeout (no time limit).",
+                  "type": "number",
+                  "minimum": 0
+                },
+                "build": {
+                  "description": "Tag or number of the Actor build to run (e.g., \"latest\", \"beta\", \"1.2.345\"). If omitted, the Actor's default build is used.",
+                  "type": "string"
+                },
+                "maxItems": {
+                  "description": "Pay-per-result Actors only — ignored otherwise.\nCaps billed dataset items; does NOT limit production. Prefer the Actor's own input fields (e.g. maxResults) to bound work.",
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "maxTotalChargeUsd": {
+                  "description": "Pay-per-event Actors only — ignored otherwise.\nCaps total USD billed; does NOT limit work. Prefer the Actor's own input fields to bound work.",
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "actor",
+            "input"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "description": "Actor run ID"
+            },
+            "apifyConsoleUrl": {
+              "type": "string",
+              "description": "Personalized Apify Console link to the run; present only for Console sessions"
+            },
+            "actorId": {
+              "type": "string",
+              "description": "Stable Apify Actor ID from the run record"
+            },
+            "actorName": {
+              "type": "string",
+              "description": "\"username/actor-name\""
+            },
+            "status": {
+              "type": "string",
+              "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+            },
+            "statusMessage": {
+              "type": "string",
+              "description": "Pass-through from Apify run.statusMessage"
+            },
+            "exitCode": {
+              "type": "number",
+              "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+            },
+            "startedAt": {
+              "type": "string",
+              "description": "ISO timestamp when the run started"
+            },
+            "finishedAt": {
+              "type": "string",
+              "description": "ISO timestamp when the run finished (terminal states only)"
+            },
+            "stats": {
+              "type": "object",
+              "description": "Run statistics",
+              "properties": {
+                "runTimeSecs": {
+                  "type": "number"
+                },
+                "computeUnits": {
+                  "type": "number"
+                },
+                "memMaxBytes": {
+                  "type": "number"
+                }
+              }
+            },
+            "storages": {
+              "type": "object",
+              "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+              "properties": {
+                "datasets": {
+                  "type": "object",
+                  "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                  "properties": {
+                    "default": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Dataset ID"
+                        },
+                        "apifyConsoleUrl": {
+                          "type": "string",
+                          "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "itemCount": {
+                          "type": "number"
+                        },
+                        "inflatedBytes": {
+                          "type": "number",
+                          "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                        },
+                        "fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "default"
+                  ],
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "keyValueStores": {
+                  "type": "object",
+                  "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                  "properties": {
+                    "default": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Key-value store ID"
+                        },
+                        "apifyConsoleUrl": {
+                          "type": "string",
+                          "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "keyCount": {
+                          "type": "number",
+                          "description": "Total number of keys (omitted when truncated)"
+                        },
+                        "keys": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Up to 50 key names"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "default"
+                  ],
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Links to the run's results, keyed by the names the Actor gives its outputs. Links to the default dataset and key-value store open without a token. Absent when the Actor defines no outputs, and in abort responses."
+            },
+            "tip": {
+              "type": "object",
+              "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "info",
+                    "warning"
+                  ],
+                  "description": "Omitted when the Actor wrote an unrecognized level"
+                },
+                "recommendedActorId": {
+                  "type": "string",
+                  "description": "Apify Actor ID the tip recommends, when it names one"
+                },
+                "caveat": {
+                  "type": "string",
+                  "description": "Present when this session cannot run the Actor the tip recommends"
+                }
+              },
+              "required": [
+                "message"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "description": "Past-tense summary of the run state"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One primary follow-up action with identifiers interpolated"
+            },
+            "usageNotice": {
+              "type": "string",
+              "description": "Present when the account is close to its monthly usage limit: what the user can do before runs get blocked. Pass it on to the user."
+            }
+          },
+          "required": [
+            "runId",
+            "actorId",
+            "status",
+            "storages",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Call Actor",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        },
+        "execution": {
+          "taskSupport": "optional"
+        }
+      },
+      {
+        "name": "call-actor-mcp-tool",
+        "title": "Call Actor MCP tool",
+        "description": "Call one tool on an Actor's MCP server and return its result.\nfetch-actor-mcp-tool-list lists the Actor's MCP tools and their input schemas.\nIt connects with your Apify API token. Connecting can start a Server Actor run in your account, kept until its idle timeout; a multi-tenant Server Actor charges per event. What the tool itself does depends on the Actor.\n\nExample call: {\"actor\": \"username/name\", \"tool\": \"search\", \"arguments\": {\"query\": \"apify\"}}\n\nUSAGE:\n- Use when the user asks to call a tool on an Actor's MCP server.\n\nUSAGE EXAMPLES:\n- user_input: Use the search tool of username/name to look up apify",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "description": "The MCP server Actor: its ID, or its name in the \"username/name\" form."
+            },
+            "tool": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "The name of the tool on the Actor's MCP server."
+            },
+            "arguments": {
+              "description": "The tool's arguments, matching its input schema. Omit for a tool that takes none.",
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "actor",
+            "tool"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "Call Actor MCP tool",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "call-actor-task",
+        "title": "Call Actor task",
+        "description": "Run an Actor with the preset input and run options of a saved Actor task.\nFields given in `input` or `callOptions` override only those fields for this run; the task itself is not changed.\nWaits up to waitSecs (default 30s) for completion; returns run status, storage IDs and any output links, never the output rows.\nUse get-dataset-items with the datasetId to fetch results.\n\nUSAGE:\n- Use when the user wants to run a saved task.\n- Use `waitSecs: 0` to start the run and return immediately for long-running tasks.\n\nUSAGE EXAMPLES:\n- user_input: Run my task my-example-task\n- user_input: Run task E2jjCZBezvAZnX8Rb with maxResults set to 10",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The task to run: its ID, its name (resolved against your own tasks), or \"username/task-name\" for a task owned by someone else."
+            },
+            "input": {
+              "description": "Input fields to override for this run. Only the fields given are replaced; the rest keep the task's saved values. Omit to run with the saved input.",
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            },
+            "waitSecs": {
+              "description": "Seconds to wait for completion (0–45, default 30). Returns with current run status if not terminal within waitSecs.",
+              "default": 30,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 45
+            },
+            "callOptions": {
+              "description": "Optional run config overriding the task's saved run options: memory (MB), timeout (s), build, maxItems (pay-per-result cap), maxTotalChargeUsd (pay-per-event cap).",
+              "type": "object",
+              "properties": {
+                "memory": {
+                  "description": "Memory per run in MB. Power of 2 from 128 to 32768.\nThe account memory limit covers all running Actor runs and builds; a run that would exceed it is rejected.",
+                  "type": "number",
+                  "minimum": 128,
+                  "maximum": 32768
+                },
+                "timeout": {
+                  "description": "Maximum runtime for the Actor in seconds. After this time elapses, the Actor will be automatically terminated.\nUse 0 for infinite timeout (no time limit).",
+                  "type": "number",
+                  "minimum": 0
+                },
+                "build": {
+                  "description": "Tag or number of the Actor build to run (e.g., \"latest\", \"beta\", \"1.2.345\"). If omitted, the Actor's default build is used.",
+                  "type": "string"
+                },
+                "maxItems": {
+                  "description": "Pay-per-result Actors only — ignored otherwise.\nCaps billed dataset items; does NOT limit production. Prefer the Actor's own input fields (e.g. maxResults) to bound work.",
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "maxTotalChargeUsd": {
+                  "description": "Pay-per-event Actors only — ignored otherwise.\nCaps total USD billed; does NOT limit work. Prefer the Actor's own input fields to bound work.",
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "taskId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "description": "Actor run ID"
+            },
+            "apifyConsoleUrl": {
+              "type": "string",
+              "description": "Personalized Apify Console link to the run; present only for Console sessions"
+            },
+            "actorId": {
+              "type": "string",
+              "description": "Stable Apify Actor ID from the run record"
+            },
+            "actorName": {
+              "type": "string",
+              "description": "\"username/actor-name\""
+            },
+            "status": {
+              "type": "string",
+              "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+            },
+            "statusMessage": {
+              "type": "string",
+              "description": "Pass-through from Apify run.statusMessage"
+            },
+            "exitCode": {
+              "type": "number",
+              "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+            },
+            "startedAt": {
+              "type": "string",
+              "description": "ISO timestamp when the run started"
+            },
+            "finishedAt": {
+              "type": "string",
+              "description": "ISO timestamp when the run finished (terminal states only)"
+            },
+            "stats": {
+              "type": "object",
+              "description": "Run statistics",
+              "properties": {
+                "runTimeSecs": {
+                  "type": "number"
+                },
+                "computeUnits": {
+                  "type": "number"
+                },
+                "memMaxBytes": {
+                  "type": "number"
+                }
+              }
+            },
+            "storages": {
+              "type": "object",
+              "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+              "properties": {
+                "datasets": {
+                  "type": "object",
+                  "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                  "properties": {
+                    "default": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Dataset ID"
+                        },
+                        "apifyConsoleUrl": {
+                          "type": "string",
+                          "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "itemCount": {
+                          "type": "number"
+                        },
+                        "inflatedBytes": {
+                          "type": "number",
+                          "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                        },
+                        "fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "default"
+                  ],
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "keyValueStores": {
+                  "type": "object",
+                  "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                  "properties": {
+                    "default": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Key-value store ID"
+                        },
+                        "apifyConsoleUrl": {
+                          "type": "string",
+                          "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "keyCount": {
+                          "type": "number",
+                          "description": "Total number of keys (omitted when truncated)"
+                        },
+                        "keys": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Up to 50 key names"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "default"
+                  ],
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Links to the run's results, keyed by the names the Actor gives its outputs. Links to the default dataset and key-value store open without a token. Absent when the Actor defines no outputs, and in abort responses."
+            },
+            "tip": {
+              "type": "object",
+              "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "info",
+                    "warning"
+                  ],
+                  "description": "Omitted when the Actor wrote an unrecognized level"
+                },
+                "recommendedActorId": {
+                  "type": "string",
+                  "description": "Apify Actor ID the tip recommends, when it names one"
+                },
+                "caveat": {
+                  "type": "string",
+                  "description": "Present when this session cannot run the Actor the tip recommends"
+                }
+              },
+              "required": [
+                "message"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "description": "Past-tense summary of the run state"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One primary follow-up action with identifiers interpolated"
+            },
+            "usageNotice": {
+              "type": "string",
+              "description": "Present when the account is close to its monthly usage limit: what the user can do before runs get blocked. Pass it on to the user."
+            }
+          },
+          "required": [
+            "runId",
+            "actorId",
+            "status",
+            "storages",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Call Actor task",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        },
+        "execution": {
+          "taskSupport": "optional"
+        }
+      },
+      {
+        "name": "create-actor",
+        "title": "Create Actor",
+        "description": "Create a new private Actor in your account, with one version holding the files you give. It never changes an existing Actor: the platform refuses a name your account already uses.\n- files: every file with its path and content. Binary files take base64 content with encoding base64; files with a binary extension such as .png default to it.\nThe platform sets the name field of .actor/actor.json to the Actor name, so the result lists each file's hash and the version's revision as stored.\nautoBuild starts a build after creating the Actor and returns without waiting.\n\nUSAGE:\n- Use to upload new Actor code to the Apify platform for the first time.\n\nUSAGE EXAMPLES:\n- user_input: Create an Actor called hacker-news-scraper from these files",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name of the new Actor, without a username, for example my-scraper."
+            },
+            "title": {
+              "description": "Display title, for example My Scraper.",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "description": "A short description of what the Actor does.",
+              "type": "string"
+            },
+            "files": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Path relative to the Actor root, for example src/main.js."
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "The whole file content: text as is, or base64 when encoding is base64."
+                  },
+                  "encoding": {
+                    "description": "utf8 for text, base64 for binary files. Defaults to base64 for binary extensions such as .png and to utf8 otherwise.",
+                    "type": "string",
+                    "enum": [
+                      "utf8",
+                      "base64"
+                    ]
+                  }
+                },
+                "required": [
+                  "path",
+                  "content"
+                ],
+                "additionalProperties": false
+              },
+              "description": "The Actor's files, each with its whole content."
+            },
+            "versionNumber": {
+              "description": "Number of the version in MAJOR.MINOR form. Default: the version in .actor/actor.json, or 0.0 when it has none.",
+              "type": "string"
+            },
+            "buildTag": {
+              "description": "Tag that builds of the version get. The platform uses latest when it is omitted.",
+              "type": "string",
+              "minLength": 1
+            },
+            "autoBuild": {
+              "default": false,
+              "description": "Start a build of the version after creating the Actor, and return without waiting. Default: false.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name",
+            "files"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "actorId": {
+              "type": "string",
+              "description": "ID of the new Actor"
+            },
+            "fullName": {
+              "type": "string",
+              "description": "Actor full name, username/name"
+            },
+            "versionNumber": {
+              "type": "string",
+              "description": "Version number, e.g. 0.0"
+            },
+            "revision": {
+              "type": "string",
+              "description": "Identifies the stored file set; the same value a later read of the version returns"
+            },
+            "files": {
+              "type": "array",
+              "description": "The files as stored, sorted by path",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "Path relative to the Actor root"
+                  },
+                  "sizeBytes": {
+                    "type": "number",
+                    "description": "Size of the decoded bytes"
+                  },
+                  "hash": {
+                    "type": "string",
+                    "description": "First 16 hex characters of the SHA-256 of the bytes"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sizeBytes",
+                  "hash"
+                ]
+              }
+            },
+            "build": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Build ID"
+                },
+                "actorId": {
+                  "type": "string",
+                  "description": "ID of the Actor the build belongs to"
+                },
+                "buildNumber": {
+                  "type": "string",
+                  "description": "Build number, e.g. 0.1.12"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Build status, e.g. RUNNING, SUCCEEDED, FAILED"
+                },
+                "startedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO timestamp"
+                },
+                "finishedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO timestamp; null while the build is running"
+                },
+                "apifyConsoleUrl": {
+                  "type": "string",
+                  "description": "Personalized Apify Console link to the build; present only for Console sessions"
+                }
+              },
+              "required": [
+                "id",
+                "actorId",
+                "buildNumber",
+                "status",
+                "startedAt",
+                "finishedAt"
+              ]
+            },
+            "buildError": {
+              "type": "string",
+              "description": "Why the build did not start; set when autoBuild was true and the write succeeded without a build"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Things to know about the written version, such as empty files the build skips"
+            }
+          },
+          "required": [
+            "actorId",
+            "fullName",
+            "versionNumber",
+            "revision",
+            "files"
+          ]
+        },
+        "annotations": {
+          "title": "Create Actor",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "create-actor-task",
+        "title": "Create Actor task",
+        "description": "Create a saved Actor task: a reusable configuration of a single Actor, adapted for a specific\nuse case. A task stores the Actor input and run options such as the build, memory, and timeout, and can be\nrun repeatedly from Apify Console, Schedules, or the API, so the user does not have to configure the Actor\nagain for every run. Use call-actor-task to run a saved task.\n\nCreating a task does not make it public. The public display configuration (`publicConfig`) can be set here or later with update-actor-task; either way the task stays private until it is published with publish-actor-task.\n\nUSAGE:\n- Use when the user wants to save an Actor configuration for repeated use.\n- When the user's intent is clear, pick sensible values for unspecified input fields from the Actor's input schema, state the choices, and proceed instead of asking.\n- When the user names the Actor loosely (e.g. \"the troubleshooter Actor from jane.doe\"), resolve it with search-actors instead of asking for the exact ID or guessing one.\n- Once you have the exact Actor ID, read its input schema with fetch-actor-details before setting `input`.\n\nUSAGE EXAMPLES:\n- user_input: Save this instagram-scraper config as a task called daily-posts",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actorId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The Actor to create the task for: its ID, its name (resolved against your own Actors), or \"username/actor-name\" for an Actor owned by someone else."
+            },
+            "name": {
+              "description": "Name of the task, unique within the account: 3-63 characters, letters, digits and dashes only (e.g. \"my-task\"). Generated from the Actor name when omitted.",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 63,
+              "pattern": "^([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9])$"
+            },
+            "input": {
+              "description": "The input JSON the task runs the Actor with.",
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            },
+            "title": {
+              "description": "Human-readable title of the task.",
+              "type": "string"
+            },
+            "description": {
+              "description": "Short description of what the task does.",
+              "type": "string"
+            },
+            "build": {
+              "description": "Actor build tag or number to run, e.g. \"latest\".",
+              "type": "string"
+            },
+            "timeoutSecs": {
+              "description": "Run timeout in seconds; 0 means no timeout.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "memoryMbytes": {
+              "description": "Memory limit for the run in megabytes.",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "publicConfig": {
+              "description": "Public display configuration of the task's landing page. Setting it does not publish the task and requires write access to the Actor.",
+              "type": "object",
+              "properties": {
+                "seoTitle": {
+                  "description": "Title shown on the public landing page and in search results. At most 60 characters.",
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "seoDescription": {
+                  "description": "Description shown on the public landing page. Required to publish. At most 160 characters.",
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "inputSchemaFields": {
+                  "description": "Names of the input fields to display on the public page. At least one valid field is required to publish; the names must exist in the task input.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "datasetName": {
+                  "description": "Name of the dataset whose schema provides the views.",
+                  "type": "string"
+                },
+                "datasetView": {
+                  "description": "View key from the Actor's dataset schema. Required to publish; ask the user, no tool lists dataset views.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "actorId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "description": "ID of the task"
+            },
+            "actorId": {
+              "type": "string",
+              "description": "ID of the Actor the task belongs to"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the task"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Human-readable title of the task"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Short description of the task"
+            },
+            "publishedAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the task was published (ISO 8601); null when the task is not published"
+            },
+            "publicConfig": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "seoTitle": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "seoDescription": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "inputSchemaFields": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "datasetName": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "datasetView": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Public display configuration of the task landing page"
+            },
+            "input": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The stored task input, as the API returns it; fields the Actor declares as secret are encrypted placeholders, never plaintext. Its keys are what `publicConfig.inputSchemaFields` can use."
+            }
+          },
+          "required": [
+            "taskId",
+            "actorId",
+            "name",
+            "title",
+            "description",
+            "publishedAt",
+            "publicConfig",
+            "input"
+          ]
+        },
+        "annotations": {
+          "title": "Create Actor task",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "create-actor-version",
+        "title": "Create Actor version",
+        "description": "Add a new version to an existing Actor, with the files you give or as a copy of another version. It never changes an existing version: the platform refuses a versionNumber the Actor already has.\n- files: every file with its path and content. Binary files take base64 content with encoding base64; files with a binary extension such as .png default to it.\n- copyFromVersion: copies that version's files and non-secret environment variables on the server, so no file content passes through the call. Only versions stored as files can be copied.\nbuildTag has no default, and a copy does not take the tag of the version it copies: without buildTag, builds of the new version get no tag, so they never move a tag such as latest.\nautoBuild starts a build after creating the version and returns without waiting.\n\nUSAGE:\n- Use to make a working copy of a version to change and test while runs keep using the tagged build.\n\nUSAGE EXAMPLES:\n- user_input: Copy version 0.1 of my Actor john/my-scraper to a new version 0.2",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The Actor to add the version to: its ID, its name (resolved against your own Actors), or its full name as username/name or username~name."
+            },
+            "versionNumber": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Number of the new version in MAJOR.MINOR form, for example 0.2."
+            },
+            "copyFromVersion": {
+              "description": "The version to copy instead of sending files, for example 0.1.",
+              "type": "string",
+              "minLength": 1
+            },
+            "files": {
+              "description": "The version's files, each with its whole content.",
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Path relative to the Actor root, for example src/main.js."
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "The whole file content: text as is, or base64 when encoding is base64."
+                  },
+                  "encoding": {
+                    "description": "utf8 for text, base64 for binary files. Defaults to base64 for binary extensions such as .png and to utf8 otherwise.",
+                    "type": "string",
+                    "enum": [
+                      "utf8",
+                      "base64"
+                    ]
+                  }
+                },
+                "required": [
+                  "path",
+                  "content"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "buildTag": {
+              "description": "Tag that builds of the new version get, for example beta. No default: without it, they get no tag.",
+              "type": "string",
+              "minLength": 1
+            },
+            "autoBuild": {
+              "default": false,
+              "description": "Start a build of the new version after creating it, and return without waiting. Default: false.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "actor",
+            "versionNumber"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "actorId": {
+              "type": "string",
+              "description": "Actor ID"
+            },
+            "fullName": {
+              "type": "string",
+              "description": "Actor full name, username/name"
+            },
+            "versionNumber": {
+              "type": "string",
+              "description": "Number of the new version, e.g. 0.2"
+            },
+            "revision": {
+              "type": "string",
+              "description": "Identifies the stored file set; the same value a later read of the version returns"
+            },
+            "files": {
+              "type": "array",
+              "description": "The files as stored, sorted by path",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "Path relative to the Actor root"
+                  },
+                  "sizeBytes": {
+                    "type": "number",
+                    "description": "Size of the decoded bytes"
+                  },
+                  "hash": {
+                    "type": "string",
+                    "description": "First 16 hex characters of the SHA-256 of the bytes"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sizeBytes",
+                  "hash"
+                ]
+              }
+            },
+            "build": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Build ID"
+                },
+                "actorId": {
+                  "type": "string",
+                  "description": "ID of the Actor the build belongs to"
+                },
+                "buildNumber": {
+                  "type": "string",
+                  "description": "Build number, e.g. 0.1.12"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Build status, e.g. RUNNING, SUCCEEDED, FAILED"
+                },
+                "startedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO timestamp"
+                },
+                "finishedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO timestamp; null while the build is running"
+                },
+                "apifyConsoleUrl": {
+                  "type": "string",
+                  "description": "Personalized Apify Console link to the build; present only for Console sessions"
+                }
+              },
+              "required": [
+                "id",
+                "actorId",
+                "buildNumber",
+                "status",
+                "startedAt",
+                "finishedAt"
+              ]
+            },
+            "buildError": {
+              "type": "string",
+              "description": "Why the build did not start; set when autoBuild was true and the write succeeded without a build"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Things to know about the written version, such as empty files the build skips"
+            }
+          },
+          "required": [
+            "actorId",
+            "fullName",
+            "versionNumber",
+            "revision",
+            "files"
+          ]
+        },
+        "annotations": {
+          "title": "Create Actor version",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "create-schedule",
+        "title": "Create schedule",
+        "description": "Create a schedule that runs Actors and saved Actor tasks automatically on a cron cadence. Each action\nruns one Actor (with its own input and run options) or one task (its stored input, optionally with top-level\noverrides); Actor and task names are resolved to IDs before the schedule is saved.\nThe schedule is created enabled unless `isEnabled: false` is passed, and fires in `timezone` (default UTC).\nUp to 10 Actor actions and 10 task actions; while a previous run from an action is still running, the next one\nis skipped (`isExclusive`, default true).\nA schedule cannot be triggered manually here; to run the Actor or task right now, use call-actor.\n\nUSAGE:\n- Use when the user wants an Actor or task to run repeatedly at set times.\n- Turn the user's wording into a 5-field cron expression plus their time zone; use @daily-style shortcuts only when no time is named, because they fire at a random offset within the period.\n- When the user names the Actor loosely, resolve it with search-actors instead of guessing an ID.\n- Once you have the exact Actor, read its input schema with fetch-actor-details before setting an action's input.\n- To keep the configuration reusable outside the schedule, save it with create-actor-task first and schedule the task.\n\nUSAGE EXAMPLES:\n- user_input: Run my task insta-daily every day at 9am Prague time\n- user_input: Schedule apify/instagram-scraper every Monday morning with this input",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "description": "Name of the schedule, unique within the account: 3-63 characters, letters, digits and dashes only (e.g. \"insta-daily\"). Generated when omitted.",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 63
+            },
+            "title": {
+              "description": "Human-readable title, at most 40 characters. Generated from the name when omitted.",
+              "type": "string",
+              "maxLength": 40
+            },
+            "description": {
+              "description": "What the schedule is for.",
+              "type": "string",
+              "maxLength": 5000
+            },
+            "cronExpression": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "When the schedule fires, as a standard 5-field cron expression \"minute hour day-of-month month day-of-week\" evaluated in `timezone`. Examples: \"0 9 * * *\" daily at 09:00, \"0 */6 * * *\" every 6 hours, \"0 9 * * 1\" Mondays at 09:00, \"0 0 1 * *\" on the 1st of each month. The shortcuts @hourly, @daily, @weekly, @monthly and @yearly fire at a random offset inside their period (@daily somewhere between 00:05 and 06:00), so use them only when the user names no time. An optional leading seconds field is accepted; the minimum interval between runs is 10 seconds."
+            },
+            "timezone": {
+              "description": "IANA time zone the cron expression is evaluated in, e.g. \"Europe/Prague\", \"America/New_York\", \"Asia/Tokyo\". Default \"UTC\". Take it from the user's wording (\"9am Prague time\").",
+              "type": "string",
+              "minLength": 1
+            },
+            "isEnabled": {
+              "default": true,
+              "description": "Whether the schedule fires. Defaults to true, so it starts at its next cron time; pass false to create it paused.",
+              "type": "boolean"
+            },
+            "isExclusive": {
+              "description": "If true (the default), an action is skipped while its previous scheduled run is still running.",
+              "type": "boolean"
+            },
+            "actions": {
+              "minItems": 1,
+              "maxItems": 20,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "actorId": {
+                    "description": "Actor to run: its ID, its name (resolved against your own Actors), or \"username/actor-name\". Give either actorId or taskId, never both.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "taskId": {
+                    "description": "Task to run: its ID, its name (resolved against your own tasks), or \"username/task-name\".",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "input": {
+                    "description": "For an Actor: the input JSON it runs with. For a task: top-level keys that override the stored task input for this run (shallow merge; a nested object replaces the stored one).",
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": true
+                  },
+                  "build": {
+                    "description": "Actor actions only: build tag or number to run, e.g. \"latest\".",
+                    "type": "string"
+                  },
+                  "timeoutSecs": {
+                    "description": "Actor actions only: run timeout in seconds; 0 means no timeout.",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "memoryMbytes": {
+                    "description": "Actor actions only: memory limit for the run in megabytes.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "restartOnError": {
+                    "description": "Actor actions only: restart the run when it fails.",
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "description": "What runs at each firing: one entry per Actor or task. At most 10 Actor entries and 10 task entries, counted separately."
+            }
+          },
+          "required": [
+            "cronExpression",
+            "actions"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "scheduleId": {
+              "type": "string",
+              "description": "ID of the schedule"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the schedule"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Human-readable title of the schedule"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Description of the schedule"
+            },
+            "cronExpression": {
+              "type": "string",
+              "description": "When the schedule fires, as a cron expression"
+            },
+            "timezone": {
+              "type": "string",
+              "description": "Time zone the cron expression is evaluated in"
+            },
+            "isEnabled": {
+              "type": "boolean",
+              "description": "Whether the schedule fires"
+            },
+            "isExclusive": {
+              "type": "boolean",
+              "description": "Whether an action is skipped while its previous scheduled run is still running"
+            },
+            "nextRunAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Next firing time (ISO 8601); null while the schedule is disabled"
+            },
+            "lastRunAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last firing time (ISO 8601); null when the schedule has not fired yet"
+            },
+            "createdAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the schedule was created (ISO 8601)"
+            },
+            "modifiedAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the schedule was last changed (ISO 8601)"
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "actorId": {
+                    "type": "string",
+                    "description": "ID of the Actor this action runs (Actor actions only)"
+                  },
+                  "taskId": {
+                    "type": "string",
+                    "description": "ID of the task this action runs (task actions only)"
+                  },
+                  "input": {
+                    "anyOf": [
+                      {
+                        "type": "object"
+                      },
+                      {
+                        "type": "array"
+                      },
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The Actor input, or the overrides applied on top of the stored task input; secret fields are encrypted placeholders. A non-JSON Actor input body is returned as a string."
+                  },
+                  "build": {
+                    "type": "string",
+                    "description": "Actor build tag or number (Actor actions only)"
+                  },
+                  "timeoutSecs": {
+                    "type": "number",
+                    "description": "Run timeout in seconds (Actor actions only)"
+                  },
+                  "memoryMbytes": {
+                    "type": "number",
+                    "description": "Run memory limit in megabytes (Actor actions only)"
+                  },
+                  "restartOnError": {
+                    "type": "boolean",
+                    "description": "Restart the run when it fails (Actor actions only)"
+                  }
+                }
+              },
+              "description": "What the schedule runs, in the same shape the schedule tools accept as input"
+            }
+          },
+          "required": [
+            "scheduleId",
+            "name",
+            "title",
+            "description",
+            "cronExpression",
+            "timezone",
+            "isEnabled",
+            "isExclusive",
+            "nextRunAt",
+            "lastRunAt",
+            "createdAt",
+            "modifiedAt",
+            "actions"
+          ]
+        },
+        "annotations": {
+          "title": "Create schedule",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "delete-actor-version",
+        "title": "Delete Actor version",
+        "description": "Delete one version of an Actor, with its source and environment variables; a deleted version cannot be restored. The platform refuses to delete an Actor's last version.\nThe version's builds stay, and so do the tags that point to them: a run with such a tag still uses that build. A build of the version that is still running keeps running, and takes its tag if it succeeds.\n\nUSAGE:\n- Use only when the user explicitly wants the version removed.\n\nUSAGE EXAMPLES:\n- user_input: Delete version 0.2 of my Actor john/my-scraper",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The Actor to delete the version from: its ID, its name (resolved against your own Actors), or its full name as username/name or username~name."
+            },
+            "versionNumber": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The version to delete, in MAJOR.MINOR form, for example 0.2."
+            },
+            "expectedRevision": {
+              "description": "The revision of the version when you read it. When given, the delete is refused if any file of the version changed since. Only a version stored as files has a revision.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "actor",
+            "versionNumber"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "actorId": {
+              "type": "string",
+              "description": "Actor ID"
+            },
+            "fullName": {
+              "type": "string",
+              "description": "Actor full name, username/name"
+            },
+            "versionNumber": {
+              "type": "string",
+              "description": "Number of the deleted version"
+            },
+            "deleted": {
+              "type": "boolean",
+              "description": "Always true"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Tags that point to a build of the deleted version, empty when none; runs with such a tag still use that build"
+            }
+          },
+          "required": [
+            "actorId",
+            "fullName",
+            "versionNumber",
+            "deleted",
+            "tags"
+          ]
+        },
+        "annotations": {
+          "title": "Delete Actor version",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "delete-schedule",
+        "title": "Delete schedule",
+        "description": "Delete a schedule permanently. Its future runs stop; runs that already started are not affected, and the\nActors and tasks it referenced are kept. To stop a schedule temporarily, disable it instead with update-schedule.\n\nUSAGE:\n- Use only when the user explicitly wants the schedule removed.\n\nUSAGE EXAMPLES:\n- user_input: Delete my schedule insta-daily\n- user_input: Remove schedule E2jjCZBezvAZnX8Rb",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "scheduleId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The schedule to delete: its ID, its name (resolved against your own schedules), or \"username/schedule-name\" for a schedule owned by someone else."
+            }
+          },
+          "required": [
+            "scheduleId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "scheduleId": {
+              "type": "string",
+              "description": "ID of the deleted schedule"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the deleted schedule"
+            },
+            "deleted": {
+              "type": "boolean",
+              "description": "Always true; the schedule no longer exists"
+            }
+          },
+          "required": [
+            "scheduleId",
+            "name",
+            "deleted"
+          ]
+        },
+        "annotations": {
+          "title": "Delete schedule",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fetch-actor-details",
+        "title": "Fetch Actor details",
+        "description": "Get detailed information about an Actor by its ID or full name (format: \"username/name\", e.g., \"apify/rag-web-browser\").\n\nRequires the exact ID or full name — do not construct a plausible-looking name and call this tool with it. If you only have a description, a partial name, or a name you have not seen in this conversation, find it with search-actors first.\n\nUse 'output' to control returned information:\n- Default: all fields except outputSchema and serverInterface. Server Actors always get a one-line server interface summary unless serverInterface is true or a selector.\n- Selective: set only the fields you need to true, e.g. output: { inputSchema: true }\n- Common patterns: inputSchema only, description + readme, serverInterface: true (every operation in full when they fit, an index of them otherwise) or \"GET /search\" (one operation in full) for Server Actors\n\nThe 'readme' field returns the summary when available, full README otherwise.\nUse when querying Actor details, documentation, or input requirements.\nIt does not connect to an MCP server Actor; fetch-actor-mcp-tool-list lists its MCP tools.\n\nEXAMPLES:\n- What does apify/web-fetch do?\n- What is the input schema for apify/web-scraper?\n- What HTTP operations does this Server Actor expose?",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "description": "Actor ID or full name in the format \"username/name\", e.g., \"apify/rag-web-browser\"."
+            },
+            "output": {
+              "description": "Specify which information to include in the response to save tokens.",
+              "type": "object",
+              "properties": {
+                "description": {
+                  "description": "Include Actor description text only.",
+                  "type": "boolean"
+                },
+                "stats": {
+                  "description": "Include usage statistics (users, runs, success rate).",
+                  "type": "boolean"
+                },
+                "pricing": {
+                  "description": "Include pricing model and costs.",
+                  "type": "boolean"
+                },
+                "rating": {
+                  "description": "Include user rating (out of 5 stars).",
+                  "type": "boolean"
+                },
+                "metadata": {
+                  "description": "Include developer, categories, last modified date, and deprecation status.",
+                  "type": "boolean"
+                },
+                "inputSchema": {
+                  "description": "Include required input parameters schema.",
+                  "type": "boolean"
+                },
+                "readme": {
+                  "description": "Include Actor README documentation (summary when available, full otherwise).",
+                  "type": "boolean"
+                },
+                "outputSchema": {
+                  "description": "Include the JSON Schema the Actor declares for items of its default dataset. Over 65536 bytes it is reduced to field names and types, and left out when those are over the limit too.",
+                  "type": "boolean"
+                },
+                "serverInterface": {
+                  "description": "Server Actor HTTP API. true: every operation with its parameters and request body schema when they fit; otherwise an index with one entry per operation.\n\"METHOD /path\" (e.g. \"GET /search\"): that one operation in full.\nEach is limited to 262144 UTF-8 bytes.",
+                  "type": [
+                    "boolean",
+                    "string"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "actor"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "actorInfo": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "Actor title"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Actor URL"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Actor ID"
+                },
+                "fullName": {
+                  "type": "string",
+                  "description": "Full Actor name (username/name)"
+                },
+                "pictureUrl": {
+                  "type": "string",
+                  "description": "Actor picture URL"
+                },
+                "developer": {
+                  "type": "object",
+                  "properties": {
+                    "username": {
+                      "type": "string",
+                      "description": "Developer username"
+                    },
+                    "isOfficialApify": {
+                      "type": "boolean",
+                      "description": "Whether the actor is developed by Apify"
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "Developer profile URL"
+                    }
+                  },
+                  "required": [
+                    "username",
+                    "isOfficialApify",
+                    "url"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Actor description"
+                },
+                "categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Actor categories"
+                },
+                "pricing": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "description": "Pricing model (FREE, PRICE_PER_DATASET_ITEM, FLAT_PRICE_PER_MONTH, PAY_PER_EVENT)"
+                    },
+                    "userTier": {
+                      "type": "string",
+                      "enum": [
+                        "FREE",
+                        "BRONZE",
+                        "SILVER",
+                        "GOLD",
+                        "PLATINUM",
+                        "DIAMOND"
+                      ],
+                      "description": "The user's plan tier used to resolve pricing (always the user's tier, even if a different tier was used as fallback)"
+                    },
+                    "pricePerUnit": {
+                      "type": "number",
+                      "description": "Price per unit (for non-free models)"
+                    },
+                    "unitName": {
+                      "type": "string",
+                      "description": "Unit name for pricing"
+                    },
+                    "trialMinutes": {
+                      "type": "number",
+                      "description": "Trial period in minutes"
+                    },
+                    "tieredPricing": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "tier": {
+                            "type": "string",
+                            "description": "Tier name"
+                          },
+                          "pricePerUnit": {
+                            "type": "number",
+                            "description": "Price per unit for this tier"
+                          }
+                        }
+                      },
+                      "description": "Tiered pricing information"
+                    },
+                    "events": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "description": "Event title"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Event description"
+                          },
+                          "priceUsd": {
+                            "type": "number",
+                            "description": "Price in USD"
+                          },
+                          "tieredPricing": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "tier": {
+                                  "type": "string"
+                                },
+                                "priceUsd": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "description": "Event-based pricing information"
+                    },
+                    "pricingNote": {
+                      "type": "string",
+                      "description": "Note naming the resolved tier; only emitted in simplified mode when the actor has multiple tiers and they resolve consistently"
+                    },
+                    "eventDescriptionsOmitted": {
+                      "type": "boolean",
+                      "description": "Whether event descriptions were omitted because the actor has many pricing events"
+                    },
+                    "eventDescriptionsNote": {
+                      "type": "string",
+                      "description": "Note explaining that event descriptions were omitted and full details are available via fetch-actor-details"
+                    }
+                  },
+                  "required": [
+                    "model"
+                  ]
+                },
+                "defaultMemoryMbytes": {
+                  "type": "number",
+                  "description": "Memory in megabytes the platform gives a run started without one; absent when the Actor computes it from the input. Returned by fetch-actor-details only"
+                },
+                "actorStartCostAtDefaultMemoryUsd": {
+                  "type": "number",
+                  "description": "Cost in USD of starting one run at `defaultMemoryMbytes`, for the user's tier: the Actor start price times the started GB of memory. Returned by fetch-actor-details only"
+                },
+                "stats": {
+                  "type": "object",
+                  "properties": {
+                    "totalUsers": {
+                      "type": "number",
+                      "description": "Total users"
+                    },
+                    "monthlyUsers": {
+                      "type": "number",
+                      "description": "Monthly active users"
+                    }
+                  }
+                },
+                "rating": {
+                  "type": "object",
+                  "properties": {
+                    "average": {
+                      "type": "number",
+                      "description": "Average rating"
+                    },
+                    "count": {
+                      "type": "number",
+                      "description": "Number of ratings"
+                    }
+                  }
+                },
+                "modifiedAt": {
+                  "type": "string",
+                  "description": "Last modification date"
+                },
+                "isDeprecated": {
+                  "type": "boolean",
+                  "description": "Whether the Actor is deprecated"
+                },
+                "inputFields": {
+                  "type": "object",
+                  "description": "Compact JSON-Schema-shaped descriptor of the Actor input; only `type` is preserved per field.",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "Always `\"object\"`."
+                    },
+                    "properties": {
+                      "type": "object",
+                      "description": "Map of input field name to its type descriptor.",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            ],
+                            "description": "JSON Schema field type — string or array of strings."
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ]
+                      }
+                    },
+                    "required": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Names of required input fields."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "properties"
+                  ]
+                },
+                "inputFieldsTruncated": {
+                  "type": "boolean",
+                  "description": "Present and `true` when `inputFields` was truncated. Some required fields may be missing."
+                },
+                "inputFieldsTotalCount": {
+                  "type": "number",
+                  "description": "Total number of input fields before truncation; present only when `inputFields` was truncated."
+                }
+              },
+              "required": [
+                "url",
+                "id",
+                "fullName"
+              ]
+            },
+            "readme": {
+              "type": "string",
+              "description": "Actor README summary when available, otherwise the full README documentation."
+            },
+            "inputSchema": {
+              "type": "object",
+              "description": "Actor input schema."
+            },
+            "outputSchema": {
+              "type": "object",
+              "description": "JSON Schema the Actor declares for items of its default dataset: field names and types only when the declaration is over the size limit, empty when the Actor declares none or the names and types are over the limit too."
+            },
+            "serverInterface": {
+              "type": "object",
+              "properties": {
+                "tenancy": {
+                  "type": "string",
+                  "enum": [
+                    "single-tenant",
+                    "multi-tenant"
+                  ],
+                  "description": "single-tenant: the first request starts a run in your account; multi-tenant: requests are charged per event and start no run in your account"
+                },
+                "idleTimeoutSecs": {
+                  "type": "integer",
+                  "description": "Single-tenant: how long the run the first request starts stays up without requests"
+                },
+                "baseUrl": {
+                  "type": "string",
+                  "description": "Where the Actor's server answers; only when no tool sends to it"
+                },
+                "operationCount": {
+                  "type": "integer",
+                  "description": "All documented operations, whatever `operations` holds"
+                },
+                "operations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "method": {
+                        "type": "string",
+                        "description": "HTTP method"
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Path template; each {name} is a path parameter"
+                      },
+                      "summary": {
+                        "type": "string",
+                        "description": "What the operation does"
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Full description from the API reference"
+                      },
+                      "parameters": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "Parameter name"
+                            },
+                            "in": {
+                              "type": "string",
+                              "enum": [
+                                "path",
+                                "query"
+                              ],
+                              "description": "Where the parameter goes"
+                            },
+                            "isRequired": {
+                              "type": "boolean",
+                              "description": "Whether the parameter is required"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "What the parameter does"
+                            },
+                            "schema": {
+                              "type": "object",
+                              "description": "JSON schema of the value"
+                            },
+                            "example": {
+                              "anyOf": [
+                                {
+                                  "type": "object"
+                                },
+                                {
+                                  "type": "array"
+                                },
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "boolean"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "An example value"
+                            },
+                            "examples": {
+                              "type": "object",
+                              "description": "Named example values, as the API schema gives them"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "in",
+                            "isRequired"
+                          ]
+                        },
+                        "description": "Path and query parameters"
+                      },
+                      "requestBody": {
+                        "type": "object",
+                        "properties": {
+                          "isRequired": {
+                            "type": "boolean",
+                            "description": "Whether the body is required"
+                          },
+                          "schema": {
+                            "type": "object",
+                            "description": "JSON schema of the body, sent as JSON; absent for a body that is not JSON"
+                          },
+                          "example": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "array"
+                              },
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "An example value"
+                          },
+                          "examples": {
+                            "type": "object",
+                            "description": "Named example values, as the API schema gives them"
+                          },
+                          "contentTypes": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Media types of a body that is not JSON, which cannot be sent as JSON"
+                          }
+                        },
+                        "required": [
+                          "isRequired"
+                        ],
+                        "description": "Only when the operation takes a body"
+                      }
+                    },
+                    "required": [
+                      "method",
+                      "path",
+                      "parameters"
+                    ]
+                  },
+                  "description": "With `output.serverInterface: true`, every operation in full when they fit the inline limit; with \"METHOD /path\", that one operation. Absent in the default summary"
+                },
+                "operationIndex": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "method": {
+                        "type": "string",
+                        "description": "HTTP method"
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Path template; each {name} is a path parameter"
+                      },
+                      "summary": {
+                        "type": "string",
+                        "description": "What the operation does"
+                      },
+                      "requiredInputs": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Required parameter names, and \"request body\" when the body is required"
+                      }
+                    },
+                    "required": [
+                      "method",
+                      "path",
+                      "requiredInputs"
+                    ]
+                  },
+                  "description": "One entry per operation when the operations in full exceed the inline limit; \"METHOD /path\" then returns one in full"
+                },
+                "omittedOperationCount": {
+                  "type": "integer",
+                  "description": "Operations left out of `operationIndex` when it exceeds the inline limit itself"
+                }
+              },
+              "required": [
+                "tenancy",
+                "operationCount"
+              ]
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One follow-up action with tool name"
+            }
+          }
+        },
+        "annotations": {
+          "title": "Fetch Actor details",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fetch-actor-mcp-tool-list",
+        "title": "Fetch Actor MCP tool list",
+        "description": "List an Actor's MCP tools with each tool's name, description, input schema, annotations, and metadata, as the server reports them. call-actor-mcp-tool calls one of them by name.\nEach call asks the server again; nothing is cached. It connects with your Apify API token. Connecting can start a Server Actor run in your account, kept until its idle timeout; a multi-tenant Server Actor charges per event.\n\nUSAGE:\n- Use when the user asks which MCP tools an Actor provides, or before calling one of them.\n\nUSAGE EXAMPLES:\n- user_input: What tools does username/name provide?",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "description": "The MCP server Actor: its ID, or its name in the \"username/name\" form."
+            }
+          },
+          "required": [
+            "actor"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "tools": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "The tools on the Actor's MCP server, with their schemas, annotations and metadata."
+            }
+          },
+          "required": [
+            "tools"
+          ]
+        },
+        "annotations": {
+          "title": "Fetch Actor MCP tool list",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "fetch-apify-docs",
+        "title": "Fetch Apify docs",
+        "description": "Fetch the full content of an Apify or Crawlee documentation page by its URL.\nUse this after finding a relevant page with the search-apify-docs tool.\n\nUSAGE:\n- Use when you need the complete content of a specific docs page for detailed answers.\n\nUSAGE EXAMPLES:\n- user_input: Fetch https://docs.apify.com/platform/actors/running#builds\n- user_input: Fetch https://docs.apify.com/academy\n- user_input: Fetch https://crawlee.dev/docs/guides/basic-concepts",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "minLength": 1,
+              "description": "URL of the Apify documentation page to fetch. This should be the full URL, including the protocol (e.g., https://docs.apify.com/)."
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The documentation URL that was fetched"
+            },
+            "content": {
+              "type": "string",
+              "description": "The full markdown content of the documentation page"
+            }
+          },
+          "required": [
+            "url",
+            "content"
+          ]
+        },
+        "annotations": {
+          "title": "Fetch Apify docs",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-actor-build",
+        "title": "Get Actor build",
+        "description": "Get the status of an Actor build.\nRead-only. Returns the build (id, actorId, buildNumber, status, startedAt, finishedAt)\nand a summary with one next step.\n- waitSecs (0–45, default 30) waits up to that many seconds for terminal status before returning.\n\nUSAGE:\n- Use to check whether a build has finished and whether it succeeded.\n- Pass waitSecs > 0 to block until terminal (or until the cap elapses).\n\nUSAGE EXAMPLES:\n- user_input: Did build 7aB3xYz9Kq finish?\n- user_input: Wait for build 7aB3xYz9Kq to finish",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "buildId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Build ID, as returned when a build is started"
+            },
+            "waitSecs": {
+              "default": 30,
+              "description": "Maximum seconds to wait for the build to reach a terminal state (SUCCEEDED, FAILED, ABORTED, TIMED-OUT). 0 returns immediately with the current status. Cap: 45. Default: 30.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 45
+            }
+          },
+          "required": [
+            "buildId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "build": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Build ID"
+                },
+                "actorId": {
+                  "type": "string",
+                  "description": "ID of the Actor the build belongs to"
+                },
+                "buildNumber": {
+                  "type": "string",
+                  "description": "Build number, e.g. 0.1.12"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Build status, e.g. RUNNING, SUCCEEDED, FAILED"
+                },
+                "startedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO timestamp"
+                },
+                "finishedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO timestamp; null while the build is running"
+                },
+                "apifyConsoleUrl": {
+                  "type": "string",
+                  "description": "Personalized Apify Console link to the build; present only for Console sessions"
+                }
+              },
+              "required": [
+                "id",
+                "actorId",
+                "buildNumber",
+                "status",
+                "startedAt",
+                "finishedAt"
+              ]
+            }
+          },
+          "required": [
+            "build"
+          ]
+        },
+        "annotations": {
+          "title": "Get Actor build",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-actor-build-list",
+        "title": "Get Actor build list",
+        "description": "List the Actor builds of the account, newest first by default. Pass actorId to list only the builds of one Actor, for example to find why its latest build failed. Lists builds in every status; there is no status filter.\nRead-only. Returns total, count, offset, limit, desc and items (id, actorId, buildNumber, status, startedAt, finishedAt)\nand a summary with at most one next step. Check a build with get-actor-build by passing its id as buildId. Read why a build failed with get-actor-build-log by passing its id as buildId.\n\nUSAGE:\n- Use to find the ID of a build that failed or that no run references.\n- Use to see recent builds and their statuses, of one Actor or across the account.\n\nUSAGE EXAMPLES:\n- user_input: Why did the last build of my-actor fail?\n- user_input: List the builds of john/my-actor",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actorId": {
+              "description": "Only list builds of this Actor: its ID, its name (resolved against your own Actors), or its full name as username/name or username~name.",
+              "type": "string",
+              "minLength": 1
+            },
+            "offset": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Number of builds to skip at the start. Default: 0."
+            },
+            "limit": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "description": "Maximum number of builds to return. Default is 10. Maximum is 20."
+            },
+            "desc": {
+              "default": true,
+              "type": "boolean",
+              "description": "If true, the builds are sorted by startedAt, newest first; false sorts oldest first. Default: true."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "number",
+              "description": "Total number of items across all pages."
+            },
+            "count": {
+              "type": "number",
+              "description": "Number of items returned in this page."
+            },
+            "offset": {
+              "type": "number",
+              "description": "Number of items skipped from the start."
+            },
+            "limit": {
+              "type": "number",
+              "description": "Maximum number of items requested."
+            },
+            "desc": {
+              "type": "boolean",
+              "description": "Whether items are sorted in descending order."
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Build ID"
+                  },
+                  "actorId": {
+                    "type": "string",
+                    "description": "ID of the Actor the build belongs to"
+                  },
+                  "buildNumber": {
+                    "type": "string",
+                    "description": "Build number, e.g. 0.1.12"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Build status, e.g. RUNNING, SUCCEEDED, FAILED"
+                  },
+                  "startedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "ISO timestamp"
+                  },
+                  "finishedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "ISO timestamp; null while the build is running"
+                  }
+                },
+                "required": [
+                  "id",
+                  "actorId",
+                  "buildNumber",
+                  "status",
+                  "startedAt",
+                  "finishedAt"
+                ]
+              },
+              "description": "Builds, newest first by default."
+            }
+          },
+          "required": [
+            "total",
+            "offset",
+            "limit",
+            "count",
+            "items"
+          ]
+        },
+        "annotations": {
+          "title": "Get Actor build list",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-actor-build-log",
+        "title": "Get Actor build log",
+        "description": "Retrieve recent log lines for a specific Actor build.\nThe results will include the last N lines of the build log output as plain text in the `log` field.\n\nUSAGE:\n- Use when a build failed and you need the build log to find the error.\n- Use when you need to inspect the build output while a build is running.\n\nUSAGE EXAMPLES:\n- user_input: Show last 20 lines of the log for build 7aB3xYz9Kq\n- user_input: Why did build 7aB3xYz9Kq fail?",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "buildId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Build ID, as returned when a build is started"
+            },
+            "lines": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50,
+              "description": "Output the last NUM lines, instead of the last 10. Pass 0 to return the entire log, up to its last 262144 bytes."
+            }
+          },
+          "required": [
+            "buildId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "log": {
+              "type": "string",
+              "description": "The last N lines of the build log, as plain text"
+            }
+          },
+          "required": [
+            "log"
+          ]
+        },
+        "annotations": {
+          "title": "Get Actor build log",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-actor-list",
+        "title": "Get user Actors list",
+        "description": "List the Actors of the authenticated account: the ones it owns and the ones shared with it, private ones included.\nReturns summaries only (id, fullName, title, dates) — use fetch-actor-details with a fullName from the list for the input schema and README. search-actors searches Apify Store instead and never returns private Actors.\nSorted by createdAt (newest first by default); use limit (max 20), offset, and desc to paginate and sort.\n\nUSAGE:\n- Use when you need to know which Actors the account has, for example to find the name of one to run or inspect.\n\nUSAGE EXAMPLES:\n- user_input: List my Actors\n- user_input: Which Actors did I create most recently?\n- user_input: Show my oldest Actors",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Number of Actors to skip at the start of the list. Default is 0."
+            },
+            "limit": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "description": "Maximum number of Actors to return. Default is 10. Maximum is 20."
+            },
+            "desc": {
+              "default": true,
+              "type": "boolean",
+              "description": "If true, the Actors are sorted by createdAt, newest first. Default is true; false lists oldest first."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "number",
+              "description": "Total number of items across all pages."
+            },
+            "count": {
+              "type": "number",
+              "description": "Number of items returned in this page."
+            },
+            "offset": {
+              "type": "number",
+              "description": "Number of items skipped from the start."
+            },
+            "limit": {
+              "type": "number",
+              "description": "Maximum number of items requested."
+            },
+            "desc": {
+              "type": "boolean",
+              "description": "Whether items are sorted in descending order."
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Actor ID."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Actor name, unique within the owner account."
+                  },
+                  "fullName": {
+                    "type": "string",
+                    "description": "Full Actor name, username/name; the username is the owner."
+                  },
+                  "title": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Display title; null when the Actor has none."
+                  },
+                  "createdAt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "ISO timestamp when the Actor was created."
+                  },
+                  "modifiedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "ISO timestamp when the Actor was last modified."
+                  },
+                  "lastRunStartedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "ISO timestamp when the last run of the Actor started; null when it has never run."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "fullName",
+                  "title",
+                  "createdAt",
+                  "modifiedAt",
+                  "lastRunStartedAt"
+                ]
+              },
+              "description": "Actors."
+            },
+            "summary": {
+              "type": "string",
+              "description": "Summary of the result"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One follow-up action with tool name"
+            }
+          },
+          "required": [
+            "total",
+            "offset",
+            "limit",
+            "count",
+            "items",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Get user Actors list",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-actor-run",
+        "title": "Get Actor run",
+        "description": "Get detailed information about a specific Actor run.\n\nReturns run result: status, storages (datasets/keyValueStores alias map), output (links to results, when the Actor defines outputs), stats, summary, nextStep.\n- summary describes the past (e.g. \"SUCCEEDED in 22s. 47 items; 3 fields available.\").\n- nextStep prescribes one primary follow-up action with identifiers interpolated (e.g. \"Use get-dataset-items with datasetId=...\").\n- waitSecs (0–45, default 30) waits up to that many seconds for terminal status before returning.\n\nUSAGE:\n- Use to check the status of a run started by any Actor-running tool.\n- Pass waitSecs > 0 to block until terminal (or until the cap elapses).\n\nUSAGE EXAMPLES:\n- user_input: Show details of run y2h7sK3Wc\n- user_input: Wait for run y2h7sK3Wc to finish",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 17,
+              "description": "The ID of the Actor run."
+            },
+            "waitSecs": {
+              "default": 30,
+              "description": "Maximum seconds to wait for the run to reach a terminal state (SUCCEEDED, FAILED, ABORTED, TIMED-OUT).\n0 returns immediately with the current status. Cap: 45. Default: 30.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 45
+            }
+          },
+          "required": [
+            "runId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "description": "Actor run ID"
+            },
+            "apifyConsoleUrl": {
+              "type": "string",
+              "description": "Personalized Apify Console link to the run; present only for Console sessions"
+            },
+            "actorId": {
+              "type": "string",
+              "description": "Stable Apify Actor ID from the run record"
+            },
+            "actorName": {
+              "type": "string",
+              "description": "\"username/actor-name\""
+            },
+            "status": {
+              "type": "string",
+              "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+            },
+            "statusMessage": {
+              "type": "string",
+              "description": "Pass-through from Apify run.statusMessage"
+            },
+            "exitCode": {
+              "type": "number",
+              "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+            },
+            "startedAt": {
+              "type": "string",
+              "description": "ISO timestamp when the run started"
+            },
+            "finishedAt": {
+              "type": "string",
+              "description": "ISO timestamp when the run finished (terminal states only)"
+            },
+            "stats": {
+              "type": "object",
+              "description": "Run statistics",
+              "properties": {
+                "runTimeSecs": {
+                  "type": "number"
+                },
+                "computeUnits": {
+                  "type": "number"
+                },
+                "memMaxBytes": {
+                  "type": "number"
+                }
+              }
+            },
+            "storages": {
+              "type": "object",
+              "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+              "properties": {
+                "datasets": {
+                  "type": "object",
+                  "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                  "properties": {
+                    "default": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Dataset ID"
+                        },
+                        "apifyConsoleUrl": {
+                          "type": "string",
+                          "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "itemCount": {
+                          "type": "number"
+                        },
+                        "inflatedBytes": {
+                          "type": "number",
+                          "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                        },
+                        "fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "default"
+                  ],
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "keyValueStores": {
+                  "type": "object",
+                  "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                  "properties": {
+                    "default": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Key-value store ID"
+                        },
+                        "apifyConsoleUrl": {
+                          "type": "string",
+                          "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "keyCount": {
+                          "type": "number",
+                          "description": "Total number of keys (omitted when truncated)"
+                        },
+                        "keys": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Up to 50 key names"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "default"
+                  ],
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Links to the run's results, keyed by the names the Actor gives its outputs. Links to the default dataset and key-value store open without a token. Absent when the Actor defines no outputs, and in abort responses."
+            },
+            "tip": {
+              "type": "object",
+              "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "info",
+                    "warning"
+                  ],
+                  "description": "Omitted when the Actor wrote an unrecognized level"
+                },
+                "recommendedActorId": {
+                  "type": "string",
+                  "description": "Apify Actor ID the tip recommends, when it names one"
+                },
+                "caveat": {
+                  "type": "string",
+                  "description": "Present when this session cannot run the Actor the tip recommends"
+                }
+              },
+              "required": [
+                "message"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "description": "Past-tense summary of the run state"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One primary follow-up action with identifiers interpolated"
+            }
+          },
+          "required": [
+            "runId",
+            "actorId",
+            "status",
+            "storages",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Get Actor run",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-actor-run-list",
+        "title": "Get user runs list",
+        "description": "List Actor runs for the authenticated user with optional filtering and sorting.\nThe results will include run details (including defaultDatasetId and defaultKeyValueStoreId) and can be filtered by Actor and by status.\nPass actorId to list only the runs of one Actor, for example to find its latest run.\nValid statuses: READY (not allocated), RUNNING (executing), SUCCEEDED (finished), FAILED (failed), TIMING-OUT, TIMED-OUT, ABORTING, ABORTED.\n\nUSAGE:\n- Use when you need to browse or filter recent Actor runs.\n\nUSAGE EXAMPLES:\n- user_input: List my last 10 runs (newest first)\n- user_input: Show only SUCCEEDED runs\n- user_input: Show the latest run of apify/web-scraper",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actorId": {
+              "description": "Only list runs of this Actor: its ID, its name (resolved against your own Actors), or its full name as username/name or username~name.",
+              "type": "string",
+              "minLength": 1
+            },
+            "offset": {
+              "default": 0,
+              "type": "number",
+              "description": "Number of array elements that should be skipped at the start. The default value is 0."
+            },
+            "limit": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "description": "Maximum number of array elements to return. The default value (as well as the maximum) is 10."
+            },
+            "desc": {
+              "default": false,
+              "type": "boolean",
+              "description": "If true or 1 then the runs are sorted by the startedAt field in descending order. Default: sorted in ascending order."
+            },
+            "status": {
+              "description": "Return only runs with the provided status.",
+              "type": "string",
+              "enum": [
+                "READY",
+                "RUNNING",
+                "SUCCEEDED",
+                "FAILED",
+                "TIMING-OUT",
+                "TIMED-OUT",
+                "ABORTING",
+                "ABORTED"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "number",
+              "description": "Total number of items across all pages."
+            },
+            "count": {
+              "type": "number",
+              "description": "Number of items returned in this page."
+            },
+            "offset": {
+              "type": "number",
+              "description": "Number of items skipped from the start."
+            },
+            "limit": {
+              "type": "number",
+              "description": "Maximum number of items requested."
+            },
+            "desc": {
+              "type": "boolean",
+              "description": "Whether items are sorted in descending order."
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Run ID."
+                  },
+                  "actId": {
+                    "type": "string",
+                    "description": "ID of the Actor that produced the run."
+                  },
+                  "actorTaskId": {
+                    "type": "string",
+                    "description": "ID of the Actor task, when the run was started from one."
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Run status: READY | RUNNING | SUCCEEDED | FAILED | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED."
+                  },
+                  "startedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "ISO timestamp when the run started."
+                  },
+                  "finishedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "ISO timestamp when the run finished; null while still running."
+                  },
+                  "buildId": {
+                    "type": "string",
+                    "description": "ID of the Actor build used for the run."
+                  },
+                  "buildNumber": {
+                    "type": "string",
+                    "description": "Build number used for the run."
+                  },
+                  "defaultDatasetId": {
+                    "type": "string",
+                    "description": "ID of the run's default dataset."
+                  },
+                  "defaultKeyValueStoreId": {
+                    "type": "string",
+                    "description": "ID of the run's default key-value store."
+                  },
+                  "defaultRequestQueueId": {
+                    "type": "string",
+                    "description": "ID of the run's default request queue."
+                  },
+                  "usageTotalUsd": {
+                    "type": "number",
+                    "description": "Total run cost in USD."
+                  }
+                },
+                "required": [
+                  "id",
+                  "actId",
+                  "status",
+                  "defaultDatasetId",
+                  "defaultKeyValueStoreId"
+                ]
+              },
+              "description": "Actor runs."
+            }
+          },
+          "required": [
+            "total",
+            "offset",
+            "limit",
+            "count",
+            "items"
+          ]
+        },
+        "annotations": {
+          "title": "Get user runs list",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-actor-run-log",
+        "title": "Get Actor run log",
+        "description": "Retrieve recent log lines for a specific Actor run.\nThe results will include the last N lines of the run's log output as plain text in the `log` field.\n\nUSAGE:\n- Use when you need to inspect recent logs to debug or monitor a run.\n\nUSAGE EXAMPLES:\n- user_input: Show last 20 lines of logs for run y2h7sK3Wc\n- user_input: Get logs for run y2h7sK3Wc",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "maxLength": 17,
+              "description": "The ID of the Actor run."
+            },
+            "lines": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50,
+              "description": "Output the last NUM lines, instead of the last 10. Pass 0 to return the entire log, up to its last 262144 bytes."
+            }
+          },
+          "required": [
+            "runId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "log": {
+              "type": "string",
+              "description": "The last N lines of the run log, as plain text"
+            }
+          },
+          "required": [
+            "log"
+          ]
+        },
+        "annotations": {
+          "title": "Get Actor run log",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-actor-task",
+        "title": "Get Actor task",
+        "description": "Get a saved Actor task: the Actor it runs, its name, title, description, stored input, and run options.\nInput fields the Actor declares as secret are returned as encrypted placeholders, never in plaintext.\nAlso reports whether the task is published on a public landing page, and its display configuration if so.\nUse update-actor-task to change the task.\nUse call-actor-task to run the task.\n\nUSAGE:\n- Use when you need a task's current settings.\n- Use to check whether a task is published.\n\nUSAGE EXAMPLES:\n- user_input: Show me my task my-example-task\n- user_input: What Actor does task E2jjCZBezvAZnX8Rb run?\n- user_input: Is task E2jjCZBezvAZnX8Rb published?",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The task to fetch: its ID, its name (resolved against your own tasks), or \"username/task-name\" for a task owned by someone else."
+            }
+          },
+          "required": [
+            "taskId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "description": "ID of the task"
+            },
+            "actorId": {
+              "type": "string",
+              "description": "ID of the Actor the task belongs to"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the task"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Human-readable title of the task"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Short description of the task"
+            },
+            "publishedAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the task was published (ISO 8601); null when the task is not published"
+            },
+            "publicConfig": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "seoTitle": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "seoDescription": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "inputSchemaFields": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "datasetName": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "datasetView": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Public display configuration of the task landing page"
+            },
+            "input": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The stored task input, as the API returns it; fields the Actor declares as secret are encrypted placeholders, never plaintext. Its keys are what `publicConfig.inputSchemaFields` can use."
+            }
+          },
+          "required": [
+            "taskId",
+            "actorId",
+            "name",
+            "title",
+            "description",
+            "publishedAt",
+            "publicConfig",
+            "input"
+          ]
+        },
+        "annotations": {
+          "title": "Get Actor task",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-actor-version",
+        "title": "Get Actor version",
+        "description": "Read an Actor version's files: a listing with each file's size and hash, a revision for the whole set, and the content of the files you name.\nRead-only. The API hides the source of most Actors you cannot modify, and the call then fails with a message saying so.\n- Without paths: the listing only.\n- With paths: those files, in that order, up to 256 KiB of content; files that do not fit are named in omittedPaths, and paths with no file in notFoundPaths.\n- For part of a large text file, pass its path alone with startLine and lineCount.\n- Content is raw, with no line numbers: text as utf8, binary files as base64.\n- hash is the first 16 hex characters of the SHA-256 of the file's bytes, the same as sha256sum <file> | cut -c1-16 (shasum -a 256 on macOS). revision identifies the whole file set and changes when any file changes.\nOnly versions stored as files can be read; a version built from a Git repository, a gist, or a zip is refused.\nOmit versionNumber to read the only version; an Actor with several versions needs it.\n\nUSAGE:\n- Use to read an Actor's code before changing it, or to check which files changed since an earlier read.\n\nUSAGE EXAMPLES:\n- user_input: Show me the source code of john/my-scraper\n- user_input: What does src/main.js of my Actor E2jjCZBezvAZnX8Rb do?",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The Actor to read: its ID, its name (resolved against your own Actors), or its full name as username/name or username~name."
+            },
+            "versionNumber": {
+              "description": "Version to read in MAJOR.MINOR form, for example 0.1. Defaults to the only version when the Actor has exactly one.",
+              "type": "string"
+            },
+            "paths": {
+              "description": "Files to return, relative to the Actor root, for example src/main.js; they fill the 256 KiB limit in this order. Omit for the listing only.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "startLine": {
+              "description": "First line to return, counting from 1. Only with exactly one path in paths.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "lineCount": {
+              "description": "Number of lines to return from startLine; defaults to the rest of the file. Only with exactly one path in paths.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "actor"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "actorId": {
+              "type": "string",
+              "description": "Actor ID"
+            },
+            "fullName": {
+              "type": "string",
+              "description": "Actor full name, username/name"
+            },
+            "versionNumber": {
+              "type": "string",
+              "description": "Version number, e.g. 0.1"
+            },
+            "buildTag": {
+              "type": "string",
+              "description": "Tag that new builds of this version get, e.g. latest; absent when the version has none"
+            },
+            "revision": {
+              "type": "string",
+              "description": "Identifies the whole file set; changes when any file changes"
+            },
+            "files": {
+              "type": "array",
+              "description": "Regular files sorted by path, folders excluded",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "Path relative to the Actor root"
+                  },
+                  "sizeBytes": {
+                    "type": "number",
+                    "description": "Size of the decoded bytes"
+                  },
+                  "hash": {
+                    "type": "string",
+                    "description": "First 16 hex characters of the SHA-256 of the bytes"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sizeBytes",
+                  "hash"
+                ]
+              }
+            },
+            "contents": {
+              "type": "array",
+              "description": "Content of the returned files, raw with no line numbers",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "encoding": {
+                    "type": "string",
+                    "enum": [
+                      "utf8",
+                      "base64"
+                    ]
+                  },
+                  "startLine": {
+                    "type": "integer",
+                    "description": "First returned line, counting from 1; set for a line range"
+                  },
+                  "endLine": {
+                    "type": "integer",
+                    "description": "Last returned line; set for a line range"
+                  },
+                  "totalLines": {
+                    "type": "integer",
+                    "description": "Lines in the whole file; set for a line range"
+                  }
+                },
+                "required": [
+                  "path",
+                  "content",
+                  "encoding"
+                ]
+              }
+            },
+            "omittedPaths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Requested files left out to stay within the content limit"
+            },
+            "notFoundPaths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Requested paths the version has no file at"
+            }
+          },
+          "required": [
+            "actorId",
+            "fullName",
+            "versionNumber",
+            "revision",
+            "files",
+            "contents"
+          ]
+        },
+        "annotations": {
+          "title": "Get Actor version",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-dataset",
+        "title": "Get dataset",
+        "description": "Get metadata for a dataset — a collection of structured data produced by an Actor run.\nReturns the field list and item counts, not the row data — use get-dataset-items for the data, use get-dataset-schema for inferred field types.\nDo not use when the user asks to retrieve, show, or get results/data/rows — use get-dataset-items.\nstats.inflatedBytes (when present) is the approximate uncompressed byte size — use it with itemCount to pick a safe limit and fields before fetching.\nNote: itemCount updates may be delayed by up to ~5 seconds.\n\nUSAGE:\n- Use when you need dataset metadata: item count, stats, or the field list.\n- Call this tool alone — do not also call get-dataset-schema.\n\nUSAGE EXAMPLES:\n- user_input: Show info for dataset xyz123\n- user_input: How many items does dataset xyz123 have?",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "description": "Dataset ID, name (resolved against your own datasets), or full name as username~name."
+            }
+          },
+          "required": [
+            "datasetId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Dataset ID"
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Dataset name (null for unnamed datasets)"
+            },
+            "itemCount": {
+              "type": "number",
+              "description": "Number of items in the dataset"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+            },
+            "summary": {
+              "type": "string",
+              "description": "Summary of the result"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One follow-up action with tool name"
+            }
+          },
+          "required": [
+            "id",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Get dataset",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-dataset-items",
+        "title": "Get dataset items",
+        "description": "Get items (rows) from a dataset — the output/results produced by an Actor run.\nReturns the rows themselves, not dataset metadata, counts, or a schema.\nWhen the user provides a datasetId and asks to retrieve results, output, data, or rows, call this tool directly.\nTakes a dataset ID or name, or a runId to read that run's default dataset.\nDefault limit is 20. Use clean=true to skip empty items and hidden fields.\nA page over 262144 bytes is returned as an error with a link to download it, not as its items.\n\nUSAGE:\n- Use when you need to read data from a dataset (all items or only selected fields).\n\nUSAGE EXAMPLES:\n- user_input: Retrieve results from dataset abc123\n- user_input: Get only metadata.url and title from dataset username~my-dataset",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "description": "Dataset ID, name (resolved against your own datasets), or full name as username~name. Provide exactly one of datasetId or runId.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "runId": {
+              "description": "Actor run ID; reads the run's default dataset. Provide exactly one of runId or datasetId.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 17
+            },
+            "clean": {
+              "description": "If true, returns only non-empty items and skips hidden fields (starting with #). Shortcut for skipHidden=true and skipEmpty=true.",
+              "type": "boolean"
+            },
+            "offset": {
+              "description": "Number of items to skip at the start. Default is 0.",
+              "type": "number",
+              "minimum": 0
+            },
+            "limit": {
+              "description": "Maximum number of items to return. Default is 20.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "fields": {
+              "description": "Comma-separated list of fields to include in results.\nFields in output are sorted as specified.\nUse dot notation for nested objects (e.g. \"metadata.url\"); the server auto-flattens parent prefixes and returns flat keys, unless the parent itself is listed (e.g. \"metadata,metadata.url\" returns metadata whole).\nA dotted path to or through an array (e.g. \"results.url\") returns nothing: select its top-level field (e.g. \"results\") for every element.\nItems that have none of the requested fields come back as {}, or are dropped when clean=true.",
+              "type": "string"
+            },
+            "omit": {
+              "description": "Comma-separated list of fields to exclude from results.",
+              "type": "string"
+            },
+            "desc": {
+              "description": "If true, results are returned in reverse order (newest to oldest).",
+              "type": "boolean"
+            },
+            "flatten": {
+              "description": "Comma-separated list of fields to flatten (e.g. flatten=\"metadata\" turns {\"metadata\":{\"url\":\"x\"}} into {\"metadata.url\":\"x\"}).\nNormally derived automatically from dot-notation in `fields`; specify only as a diagnostic override.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "type": "string",
+              "description": "Dataset ID"
+            },
+            "apifyConsoleUrl": {
+              "type": "string",
+              "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Dataset items"
+            },
+            "itemCount": {
+              "type": "number",
+              "description": "Number of items returned"
+            },
+            "totalItemCount": {
+              "type": "number",
+              "description": "Total items in dataset"
+            },
+            "offset": {
+              "type": "number",
+              "description": "Offset used for pagination"
+            },
+            "limit": {
+              "type": "number",
+              "description": "Limit used for pagination"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Summary of the result"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One follow-up action with tool name"
+            }
+          },
+          "required": [
+            "datasetId",
+            "items",
+            "itemCount",
+            "totalItemCount",
+            "offset",
+            "limit",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Get dataset items",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-dataset-list",
+        "title": "Get user datasets list",
+        "description": "List the datasets owned by the authenticated user — collections of structured data produced by Actor runs.\nReturns summaries only, not their contents — use get-dataset to inspect one from the list.\nActor runs automatically produce unnamed datasets (set unnamed=true to include them); users can also create named datasets.\nEach dataset's stats.inflatedBytes is its approximate uncompressed byte size — use it with itemCount to gauge size before fetching.\nSorted by createdAt (ascending by default); use limit (max 20), offset, and desc to paginate and sort.\n\nUSAGE:\n- Use when you need to browse available datasets (named or unnamed) to locate data.\n\nUSAGE EXAMPLES:\n- user_input: List my last 10 datasets (newest first)\n- user_input: List unnamed datasets",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "default": 0,
+              "type": "number",
+              "description": "Number of array elements that should be skipped at the start. Default is 0."
+            },
+            "limit": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "description": "Maximum number of array elements to return. Default is 10. Maximum is 20."
+            },
+            "desc": {
+              "default": false,
+              "type": "boolean",
+              "description": "If true or 1 then the datasets are sorted by the createdAt field in descending order. Default is false (ascending order)."
+            },
+            "unnamed": {
+              "default": false,
+              "type": "boolean",
+              "description": "If true or 1 then all the datasets are returned. Default is false (named datasets only)."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "number",
+              "description": "Total number of items available for the user"
+            },
+            "count": {
+              "type": "number",
+              "description": "Number of items returned in this page"
+            },
+            "offset": {
+              "type": "number",
+              "description": "Offset used for pagination"
+            },
+            "limit": {
+              "type": "number",
+              "description": "Limit used for pagination"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Storage metadata objects"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Summary of the result"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One follow-up action with tool name"
+            }
+          },
+          "required": [
+            "items",
+            "total",
+            "count",
+            "offset",
+            "limit",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Get user datasets list",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-dataset-schema",
+        "title": "Get dataset schema",
+        "description": "Generate a JSON schema inferred from a sample of dataset items — field names and types.\nNot the full field list, item counts, or stats — use get-dataset for those.\nThe schema can be used for validation, documentation, or processing.\n\nDo not use for metadata, stats, or fetching rows — use get-dataset or get-dataset-items.\n\nUSAGE:\n- Use when the user asks for a JSON schema or to infer structure/shape from a sample.\n\nUSAGE EXAMPLES:\n- user_input: Generate schema for dataset 34das2 using 10 items\n- user_input: Show schema of username~my-dataset (clean items only)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "description": "Dataset ID, name (resolved against your own datasets), or full name as username~name."
+            },
+            "limit": {
+              "default": 5,
+              "type": "number",
+              "description": "Maximum number of items to use for schema generation. Default is 5."
+            },
+            "clean": {
+              "default": true,
+              "type": "boolean",
+              "description": "If true, uses only non-empty items and skips hidden fields (starting with #). Default is true."
+            }
+          },
+          "required": [
+            "datasetId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "type": "string",
+              "description": "Dataset ID"
+            },
+            "schema": {
+              "type": "object",
+              "description": "Inferred JSON schema describing dataset item structure"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Summary of the result"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One follow-up action with tool name"
+            }
+          },
+          "required": [
+            "datasetId",
+            "schema",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Get dataset schema",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-key-value-store",
+        "title": "Get key-value store",
+        "description": "Get metadata for a key-value store — a flexible store for unstructured data or files.\nReturns store details and usage stats, not its records — use get-key-value-store-keys to list what it holds.\n\nUSAGE:\n- Use when you need to inspect a store to locate records or understand its properties.\n\nUSAGE EXAMPLES:\n- user_input: Show info for key-value store username~my-store\n- user_input: Get details for store adb123",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "keyValueStoreId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "description": "Key-value store ID, name (resolved against your own key-value stores), or full name as username~name."
+            }
+          },
+          "required": [
+            "keyValueStoreId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Key-value store ID"
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Store name (null for unnamed stores)"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Summary of the result"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One follow-up action with tool name"
+            }
+          },
+          "required": [
+            "id",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Get key-value store",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-key-value-store-keys",
+        "title": "Get key-value store keys",
+        "description": "List the keys in a key-value store — key names and basic info (e.g., size), not their values.\nUse get-key-value-store-record to read one.\nUse exclusiveStartKey and limit to paginate.\n\nUSAGE:\n- Use when you need to discover what records exist in a store.\n\nUSAGE EXAMPLES:\n- user_input: List first 10 keys in store username~my-store\n- user_input: Continue listing keys in store a123 from key data.json",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "keyValueStoreId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "description": "Key-value store ID, name (resolved against your own key-value stores), or full name as username~name."
+            },
+            "exclusiveStartKey": {
+              "description": "All keys up to this one (including) are skipped from the result.",
+              "type": "string",
+              "maxLength": 256
+            },
+            "limit": {
+              "description": "Number of keys to be returned. Maximum is 10.",
+              "type": "number",
+              "maximum": 10
+            }
+          },
+          "required": [
+            "keyValueStoreId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "keyValueStoreId": {
+              "type": "string",
+              "description": "Key-value store ID"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "description": "Record key"
+                  },
+                  "size": {
+                    "type": "number",
+                    "description": "Value size in bytes"
+                  }
+                },
+                "required": [
+                  "key",
+                  "size"
+                ]
+              },
+              "description": "Keys with value sizes"
+            },
+            "count": {
+              "type": "number",
+              "description": "Number of keys returned"
+            },
+            "isTruncated": {
+              "type": "boolean",
+              "description": "Whether more keys are available"
+            },
+            "nextExclusiveStartKey": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Pass as exclusiveStartKey to fetch the next page of keys; null when not truncated"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Summary of the result"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One follow-up action with tool name"
+            }
+          },
+          "required": [
+            "keyValueStoreId",
+            "items",
+            "count",
+            "isTruncated",
+            "nextExclusiveStartKey",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Get key-value store keys",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-key-value-store-list",
+        "title": "Get user key-value stores list",
+        "description": "List the key-value stores owned by the authenticated user — flexible storage for unstructured data or files.\nReturns summaries only, not their contents — use get-key-value-store to inspect one from the list.\nActor runs automatically produce unnamed stores (set unnamed=true to include them); users can also create named stores.\nSorted by createdAt (ascending by default); use limit, offset, and desc to paginate and sort.\n\nUSAGE:\n- Use when you need to browse available key-value stores (named or unnamed).\n\nUSAGE EXAMPLES:\n- user_input: List my last 10 key-value stores (newest first)\n- user_input: List unnamed key-value stores",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "default": 0,
+              "type": "number",
+              "description": "Number of array elements that should be skipped at the start. Default is 0."
+            },
+            "limit": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "description": "Maximum number of array elements to return. Default is 10. Maximum is 10."
+            },
+            "desc": {
+              "default": false,
+              "type": "boolean",
+              "description": "If true or 1 then the stores are sorted by the createdAt field in descending order. Default is false (ascending order)."
+            },
+            "unnamed": {
+              "default": false,
+              "type": "boolean",
+              "description": "If true or 1 then all the stores are returned. Default is false (named key-value stores only)."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "number",
+              "description": "Total number of items available for the user"
+            },
+            "count": {
+              "type": "number",
+              "description": "Number of items returned in this page"
+            },
+            "offset": {
+              "type": "number",
+              "description": "Offset used for pagination"
+            },
+            "limit": {
+              "type": "number",
+              "description": "Limit used for pagination"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Storage metadata objects"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Summary of the result"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "One follow-up action with tool name"
+            }
+          },
+          "required": [
+            "items",
+            "total",
+            "count",
+            "offset",
+            "limit",
+            "summary",
+            "nextStep"
+          ]
+        },
+        "annotations": {
+          "title": "Get user key-value stores list",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-key-value-store-record",
+        "title": "Get key-value store record",
+        "description": "Get the value stored under a specific key in a key-value store — a single record, not a listing of all keys.\nRequires the exact key name.\nTakes a store ID or name, or a runId to read from that run's default store.\nThe response preserves the original Content-Encoding; most clients handle decompression automatically.\nA record over 262144 bytes is returned as a link to download it, not as its value.\n\nUSAGE:\n- Use when you need to retrieve a specific record (JSON, text, or binary) from a store.\n\nUSAGE EXAMPLES:\n- user_input: Get record INPUT from store abc123\n- user_input: Get record data.json from store username~my-store",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "keyValueStoreId": {
+              "description": "Key-value store ID, name (resolved against your own key-value stores), or full name as username~name. Provide exactly one of keyValueStoreId or runId.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "runId": {
+              "description": "Actor run ID; reads the record from the run's default key-value store. Provide exactly one of runId or keyValueStoreId.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 17
+            },
+            "recordKey": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "description": "Key of the record to retrieve."
+            }
+          },
+          "required": [
+            "recordKey"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "keyValueStoreId": {
+              "type": "string",
+              "description": "Key-value store ID"
+            },
+            "key": {
+              "type": "string",
+              "description": "Record key"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The stored value (JSON, text, or binary). Null when the key is missing."
+            },
+            "contentType": {
+              "type": "string",
+              "description": "MIME type of the stored value"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Summary of the result"
+            }
+          },
+          "required": [
+            "keyValueStoreId",
+            "key",
+            "summary"
+          ]
+        },
+        "annotations": {
+          "title": "Get key-value store record",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get-schedule",
+        "title": "Get schedule",
+        "description": "Get a schedule: when it fires (cron expression and time zone), whether it is enabled, its next and last\nrun times, and the Actors and tasks it runs with their inputs and run options. Input fields the Actor declares\nas secret are returned as encrypted placeholders, never in plaintext.\nRequires the schedule's name or ID from the user; no tool lists schedules.\nUse update-schedule to change it; its `actions` field accepts this result's `actions` as they are (a non-JSON Actor input comes back as a string and has to be re-entered as JSON).\n\nUSAGE:\n- Use when you need a schedule's current settings or want to know when it runs next.\n- Use before changing a schedule's actions, since an update replaces all of them.\n\nUSAGE EXAMPLES:\n- user_input: Show me my schedule insta-daily\n- user_input: When does schedule E2jjCZBezvAZnX8Rb run next?",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "scheduleId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The schedule to fetch: its ID, its name (resolved against your own schedules), or \"username/schedule-name\" for a schedule owned by someone else."
+            }
+          },
+          "required": [
+            "scheduleId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "scheduleId": {
+              "type": "string",
+              "description": "ID of the schedule"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the schedule"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Human-readable title of the schedule"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Description of the schedule"
+            },
+            "cronExpression": {
+              "type": "string",
+              "description": "When the schedule fires, as a cron expression"
+            },
+            "timezone": {
+              "type": "string",
+              "description": "Time zone the cron expression is evaluated in"
+            },
+            "isEnabled": {
+              "type": "boolean",
+              "description": "Whether the schedule fires"
+            },
+            "isExclusive": {
+              "type": "boolean",
+              "description": "Whether an action is skipped while its previous scheduled run is still running"
+            },
+            "nextRunAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Next firing time (ISO 8601); null while the schedule is disabled"
+            },
+            "lastRunAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last firing time (ISO 8601); null when the schedule has not fired yet"
+            },
+            "createdAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the schedule was created (ISO 8601)"
+            },
+            "modifiedAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the schedule was last changed (ISO 8601)"
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "actorId": {
+                    "type": "string",
+                    "description": "ID of the Actor this action runs (Actor actions only)"
+                  },
+                  "taskId": {
+                    "type": "string",
+                    "description": "ID of the task this action runs (task actions only)"
+                  },
+                  "input": {
+                    "anyOf": [
+                      {
+                        "type": "object"
+                      },
+                      {
+                        "type": "array"
+                      },
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The Actor input, or the overrides applied on top of the stored task input; secret fields are encrypted placeholders. A non-JSON Actor input body is returned as a string."
+                  },
+                  "build": {
+                    "type": "string",
+                    "description": "Actor build tag or number (Actor actions only)"
+                  },
+                  "timeoutSecs": {
+                    "type": "number",
+                    "description": "Run timeout in seconds (Actor actions only)"
+                  },
+                  "memoryMbytes": {
+                    "type": "number",
+                    "description": "Run memory limit in megabytes (Actor actions only)"
+                  },
+                  "restartOnError": {
+                    "type": "boolean",
+                    "description": "Restart the run when it fails (Actor actions only)"
+                  }
+                }
+              },
+              "description": "What the schedule runs, in the same shape the schedule tools accept as input"
+            }
+          },
+          "required": [
+            "scheduleId",
+            "name",
+            "title",
+            "description",
+            "cronExpression",
+            "timezone",
+            "isEnabled",
+            "isExclusive",
+            "nextRunAt",
+            "lastRunAt",
+            "createdAt",
+            "modifiedAt",
+            "actions"
+          ]
+        },
+        "annotations": {
+          "title": "Get schedule",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "publish-actor-task",
+        "title": "Publish Actor task",
+        "description": "Publish a saved task as a public landing page for a specific Actor use case.\nThe page shows what the task does, selected input values, and the expected output. Published tasks appear\nin the Actor's Examples tab and can be discovered by users, search engines, and AI agents. This can help\nusers understand and try the Actor and can increase its runs. Publish only tasks that represent a useful,\nreliable, and specific use case. Not every saved task needs to be public.\n\nThe task's Actor must be public and the task must have its public display configuration set up:\nat least `publicConfig.inputSchemaFields`, `publicConfig.datasetView`, and `publicConfig.seoDescription`. If publishing fails, follow the API reason; update these fields with update-actor-task only when the reason identifies them.\nAt most 10 tasks can be published per Actor, and at most 100 per account.\nPublishing an already published task has no effect.\nRequires write access to both the task and its Actor.\nUse unpublish-actor-task to take the page down again.\n\nUSAGE:\n- Use when the user wants to publish a saved task on its public landing page.\n\nUSAGE EXAMPLES:\n- user_input: Publish my task my-task\n- user_input: Publish task E2jjCZBezvAZnX8Rb",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The task to publish: its ID, its name (resolved against your own tasks), or \"username/task-name\" for a task owned by someone else."
+            }
+          },
+          "required": [
+            "taskId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "description": "ID of the task"
+            },
+            "actorId": {
+              "type": "string",
+              "description": "ID of the Actor the task belongs to"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the task"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Human-readable title of the task"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Short description of the task"
+            },
+            "publishedAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the task was published (ISO 8601); null when the task is not published"
+            },
+            "publicConfig": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "seoTitle": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "seoDescription": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "inputSchemaFields": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "datasetName": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "datasetView": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Public display configuration of the task landing page"
+            },
+            "input": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The stored task input, as the API returns it; fields the Actor declares as secret are encrypted placeholders, never plaintext. Its keys are what `publicConfig.inputSchemaFields` can use."
+            }
+          },
+          "required": [
+            "taskId",
+            "actorId",
+            "name",
+            "title",
+            "description",
+            "publishedAt",
+            "publicConfig",
+            "input"
+          ]
+        },
+        "annotations": {
+          "title": "Publish Actor task",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "search-actors",
+        "title": "Search Actors",
+        "description": "Search the Apify Store to FIND and DISCOVER what scraping tools/Actors exist for specific platforms or use cases.\nThis tool provides INFORMATION about available Actors - it does NOT retrieve actual data or run any scraping tasks.\n\nApify Store contains thousands of pre-built Actors (crawlers, scrapers, AI agents, and model context protocol (MCP) servers)\nfor all platforms and services including social media, search engines, maps, e-commerce, news, real estate, travel, finance, jobs and more.\nApify Store lists Actors published by Apify and by independent developers.\n\nUse this tool when user wants to:\n- Find what scraping tools exist for a platform (e.g., \"What tools can scrape Instagram?\")\n- Discover available Actors for a use case (e.g., \"Find an Actor for Amazon products\")\n- Browse existing solutions (e.g., \"Show me scrapers for news sites\")\n- Learn about MCP servers or AI agents available in the Store\n\nThis tool discovers Actors; it does not retrieve their output.\nIMPORTANT: When the user wants detailed data from a specific platform or is looking for scraping tools, prefer searching the Store first — a relevant Actor often already exists. When the user names a specific Actor, look up that Actor directly instead of searching.\nDo NOT use this tool to find the user's own Actors (e.g., \"find my weather scraper\", \"run my Actor\"): the Store never returns private Actors. Use get-actor-list for those.\n\nUsage:\n- Use 1-3 simple terms from the platform and/or data type the user named (e.g. \"Instagram posts\", \"Twitter\", \"Amazon products\"). With neither named, empty keywords return the Store's default ordering. A platform-only query is an option if more specific results do not fit.\n\nImportant limitations: This tool does not return full Actor documentation or detailed usage instructions - only summary information.\nA truncated input list may omit required fields. When the list is complete, it shows the Actor's input types (e.g. `url: string, maxResults?: number`) so you can construct an Actor call directly without another tool call.\nFor complete Actor details (per-field descriptions, defaults, README), use the fetch-actor-details tool.\nThe search is limited to publicly available Actors and excludes rental and restricted Actors.\n\nReturns list of Actor cards with the following info:\n- **Title:** Markdown header linked to the Store page, followed by the full Actor name in code format\n- **URL:** Direct Store link\n- **Description:** Actor description or fallback\n- **Pricing:** Details with pricing link\n- **Stats:** Total and monthly users\n- **Rating:** Out of 5 (if available)\n- **Developed by:** Username linked to profile, marked (Apify) or (community)\n- **Categories:** Formatted or \"Uncategorized\"\n- **Last modified:** Date (if available)\n- **Input fields:** Inline list of input field names and types (e.g. `url: string, maxResults?: number`); `?` marks optional fields, `... (+N more)` marks a truncated list",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "keywords": {
+              "default": "",
+              "description": "Space-separated keywords used to search pre-built solutions (Actors) in the Apify Store.\nThe search engine searches across the Actor's name, description, username, and README content.\n\nPass empty string (\"\") whenever the user has NOT named a specific platform\n(Instagram, Amazon, Google Maps) or a specific data type (posts, products,\nweather, news). Empty keywords return Actors in the Apify Store's default\nsort order, which is popularity in practice (most-used Actors first). Do NOT\nuse ranking words (\"top\", \"best\", \"popular\") or bare task words (\"scraper\",\n\"crawler\", \"extractor\") as keyword values — they are not Actor names and\nproduce noisy matches against README content.\n\nOtherwise, follow these rules:\n- Use 1-3 simple keyword terms maximum (e.g., \"Instagram posts\", \"Twitter\", \"Amazon products\")\n- Actors are named using platform or service name together with the type of data or task they perform\n- The most effective keywords are specific platform names (Instagram, Twitter, TikTok) and specific data types (posts, products, profiles, weather, news, reviews, comments)\n- If a user asks about \"fetching Instagram posts\", use \"Instagram posts\" as keywords\n- The goal is to find Actors that specifically handle the platform and data type the user mentioned\n\nExamples:\n✅ \"Instagram posts\", \"Twitter\", \"Amazon products\", \"TikTok comments\"\n✅ \"\" (empty) — returns the most popular Actors store-wide\n❌ \"Instagram posts profiles comments hashtags reels stories followers...\" (too long)\n❌ \"top popular actors\", \"best scrapers\", \"trending\" — ranking words aren't Actor keywords; pass \"\" instead\n❌ \"scraper\", \"extractor\", \"web crawler\" — bare task words aren't Actor keywords; pass \"\" instead",
+              "type": "string"
+            },
+            "limit": {
+              "default": 5,
+              "description": "The maximum number of Actors to return (max = 10, default = 5).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "offset": {
+              "default": 0,
+              "description": "The number of elements to skip from the start (default = 0). Has no effect when keywords are set: every offset returns the first results.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "actors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Actor title"
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Actor URL"
+                  },
+                  "id": {
+                    "type": "string",
+                    "description": "Actor ID"
+                  },
+                  "fullName": {
+                    "type": "string",
+                    "description": "Full Actor name (username/name)"
+                  },
+                  "pictureUrl": {
+                    "type": "string",
+                    "description": "Actor picture URL"
+                  },
+                  "developer": {
+                    "type": "object",
+                    "properties": {
+                      "username": {
+                        "type": "string",
+                        "description": "Developer username"
+                      },
+                      "isOfficialApify": {
+                        "type": "boolean",
+                        "description": "Whether the actor is developed by Apify"
+                      },
+                      "url": {
+                        "type": "string",
+                        "description": "Developer profile URL"
+                      }
+                    },
+                    "required": [
+                      "username",
+                      "isOfficialApify",
+                      "url"
+                    ]
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Actor description"
+                  },
+                  "categories": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Actor categories"
+                  },
+                  "pricing": {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "description": "Pricing model (FREE, PRICE_PER_DATASET_ITEM, FLAT_PRICE_PER_MONTH, PAY_PER_EVENT)"
+                      },
+                      "userTier": {
+                        "type": "string",
+                        "enum": [
+                          "FREE",
+                          "BRONZE",
+                          "SILVER",
+                          "GOLD",
+                          "PLATINUM",
+                          "DIAMOND"
+                        ],
+                        "description": "The user's plan tier used to resolve pricing (always the user's tier, even if a different tier was used as fallback)"
+                      },
+                      "pricePerUnit": {
+                        "type": "number",
+                        "description": "Price per unit (for non-free models)"
+                      },
+                      "unitName": {
+                        "type": "string",
+                        "description": "Unit name for pricing"
+                      },
+                      "trialMinutes": {
+                        "type": "number",
+                        "description": "Trial period in minutes"
+                      },
+                      "tieredPricing": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "tier": {
+                              "type": "string",
+                              "description": "Tier name"
+                            },
+                            "pricePerUnit": {
+                              "type": "number",
+                              "description": "Price per unit for this tier"
+                            }
+                          }
+                        },
+                        "description": "Tiered pricing information"
+                      },
+                      "events": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "title": {
+                              "type": "string",
+                              "description": "Event title"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "Event description"
+                            },
+                            "priceUsd": {
+                              "type": "number",
+                              "description": "Price in USD"
+                            },
+                            "tieredPricing": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "tier": {
+                                    "type": "string"
+                                  },
+                                  "priceUsd": {
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "description": "Event-based pricing information"
+                      },
+                      "pricingNote": {
+                        "type": "string",
+                        "description": "Note naming the resolved tier; only emitted in simplified mode when the actor has multiple tiers and they resolve consistently"
+                      },
+                      "eventDescriptionsOmitted": {
+                        "type": "boolean",
+                        "description": "Whether event descriptions were omitted because the actor has many pricing events"
+                      },
+                      "eventDescriptionsNote": {
+                        "type": "string",
+                        "description": "Note explaining that event descriptions were omitted and full details are available via fetch-actor-details"
+                      }
+                    },
+                    "required": [
+                      "model"
+                    ]
+                  },
+                  "defaultMemoryMbytes": {
+                    "type": "number",
+                    "description": "Memory in megabytes the platform gives a run started without one; absent when the Actor computes it from the input. Returned by fetch-actor-details only"
+                  },
+                  "actorStartCostAtDefaultMemoryUsd": {
+                    "type": "number",
+                    "description": "Cost in USD of starting one run at `defaultMemoryMbytes`, for the user's tier: the Actor start price times the started GB of memory. Returned by fetch-actor-details only"
+                  },
+                  "stats": {
+                    "type": "object",
+                    "properties": {
+                      "totalUsers": {
+                        "type": "number",
+                        "description": "Total users"
+                      },
+                      "monthlyUsers": {
+                        "type": "number",
+                        "description": "Monthly active users"
+                      }
+                    }
+                  },
+                  "rating": {
+                    "type": "object",
+                    "properties": {
+                      "average": {
+                        "type": "number",
+                        "description": "Average rating"
+                      },
+                      "count": {
+                        "type": "number",
+                        "description": "Number of ratings"
+                      }
+                    }
+                  },
+                  "modifiedAt": {
+                    "type": "string",
+                    "description": "Last modification date"
+                  },
+                  "isDeprecated": {
+                    "type": "boolean",
+                    "description": "Whether the Actor is deprecated"
+                  },
+                  "inputFields": {
+                    "type": "object",
+                    "description": "Compact JSON-Schema-shaped descriptor of the Actor input; only `type` is preserved per field.",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "Always `\"object\"`."
+                      },
+                      "properties": {
+                        "type": "object",
+                        "description": "Map of input field name to its type descriptor.",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              ],
+                              "description": "JSON Schema field type — string or array of strings."
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        }
+                      },
+                      "required": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Names of required input fields."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "properties"
+                    ]
+                  },
+                  "inputFieldsTruncated": {
+                    "type": "boolean",
+                    "description": "Present and `true` when `inputFields` was truncated. Some required fields may be missing."
+                  },
+                  "inputFieldsTotalCount": {
+                    "type": "number",
+                    "description": "Total number of input fields before truncation; present only when `inputFields` was truncated."
+                  }
+                },
+                "required": [
+                  "url",
+                  "id",
+                  "fullName",
+                  "developer",
+                  "description",
+                  "categories"
+                ]
+              },
+              "description": "List of Actor cards matching the search query"
+            },
+            "query": {
+              "type": "string",
+              "description": "The search query used"
+            },
+            "count": {
+              "type": "number",
+              "description": "Number of Actors returned"
+            },
+            "userTier": {
+              "type": "string",
+              "enum": [
+                "FREE",
+                "BRONZE",
+                "SILVER",
+                "GOLD",
+                "PLATINUM",
+                "DIAMOND"
+              ],
+              "description": "The user's plan tier used to resolve the per-Actor pricing shown in the results"
+            },
+            "storePriceBaseline": {
+              "type": "object",
+              "description": "Typical pay-per-event prices across Apify Store for the user's plan tier, in USD",
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "actorStartUsd": {
+                  "type": "object",
+                  "properties": {
+                    "median": {
+                      "type": "number"
+                    },
+                    "p90": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "median",
+                    "p90"
+                  ]
+                },
+                "mainResultEventUsd": {
+                  "type": "object",
+                  "properties": {
+                    "median": {
+                      "type": "number"
+                    },
+                    "p90": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "median",
+                    "p90"
+                  ]
+                }
+              },
+              "required": [
+                "description",
+                "actorStartUsd",
+                "mainResultEventUsd"
+              ]
+            },
+            "instructions": {
+              "type": "string",
+              "description": "Additional instructions for the LLM to follow when processing the search results."
+            }
+          },
+          "required": [
+            "actors",
+            "query",
+            "count"
+          ]
+        },
+        "annotations": {
+          "title": "Search Actors",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "search-apify-docs",
+        "title": "Search Apify docs",
+        "description": "Search Apify and Crawlee documentation using full-text search.\nDo not also search the Apify Store unless the user asks to find Actors.\n\nYou must explicitly select which documentation source to search using the docSource parameter:\n\n• docSource=\"apify\" - Apify:\n  Apify Platform documentation including: Platform features, SDKs (JS, Python), CLI, REST API, Academy (web scraping fundamentals), Actor development and deployment\n\n• docSource=\"crawlee-js\" - Crawlee (JavaScript):\n  Crawlee is a web scraping library for JavaScript. It handles blocking, crawling, proxies, and browsers for you.\n\n• docSource=\"crawlee-py\" - Crawlee (Python):\n  Crawlee is a web scraping library for Python. It handles blocking, crawling, proxies, and browsers for you.\n\nThe results will include the URL of the documentation page (which may include an anchor),\nand a limited piece of content that matches the search query.\n\nFetch the full content of the document using the fetch-apify-docs tool by providing the URL.\n\nWhen results contain both platform documentation (`docs.apify.com/platform`) and Academy content (`docs.apify.com/academy`) on the same topic, prefer the platform documentation.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "docSource": {
+              "default": "apify",
+              "description": "Documentation source to search. Defaults to \"apify\".\n• \"apify\" - Apify\n• \"crawlee-js\" - Crawlee (JavaScript)\n• \"crawlee-py\" - Crawlee (Python)",
+              "type": "string",
+              "enum": [
+                "apify",
+                "crawlee-js",
+                "crawlee-py"
+              ]
+            },
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150,
+              "description": "Algolia full-text search query to find relevant documentation pages.\nUse only keywords, do not use full sentences or questions.\nFor example, \"standby actor\" will return documentation pages that contain the words \"standby\" and \"actor\"."
+            },
+            "limit": {
+              "default": 5,
+              "description": "Maximum number of search results to return. Defaults to 5. Maximum is 20.\nYou can increase this limit if you need more results, but keep in mind that the search results are limited to the most relevant pages.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "offset": {
+              "default": 0,
+              "description": "Offset for the search results. Defaults to 0.\nUse this to paginate through the search results. For example, if you want to get the next 5 results, set the offset to 5 and limit to 5.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "description": "URL of the documentation page, may include anchor (e.g., #section-name)."
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "A limited piece of content that matches the search query."
+                  }
+                },
+                "required": [
+                  "url"
+                ]
+              }
+            },
+            "instructions": {
+              "type": "string",
+              "description": "Additional instructions for the LLM to follow when processing the search results."
+            }
+          },
+          "required": [
+            "results"
+          ]
+        },
+        "annotations": {
+          "title": "Search Apify docs",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "send-server-actor-request",
+        "title": "Send Server Actor request",
+        "description": "Send one HTTP request to an Actor Server, the live HTTP API of a Server Actor.\nThe Actor's API schema (OpenAPI) and README describe its endpoints. fetch-actor-details with output.serverInterface returns the documented operations with their parameters.\nGive the method, the path, and optionally query parameters and a JSON body; the Actor Server's host and your Apify API token are added for you.\nOnly an Actor with an Actor Server and an API schema takes requests here; the Actor accepts or rejects the method and path.\nA request to a single-tenant Actor Server can start a run of the Actor in your account, kept until its idle timeout; a multi-tenant Actor Server charges per event.\nThe request is sent once, with no retries and without following redirects. A JSON, text, or XML response body is returned as text, cut at 262144 bytes; other content types are not returned.\n\nExample call: {\"actor\": \"username/name\", \"method\": \"GET\", \"path\": \"/search\", \"query\": {\"query\": \"AI news\"}}\n\nUSAGE:\n- Use when the Actor that fits the user's request has an Actor Server, and its API schema or README names the endpoint for the task.\n- Fits requests for one or a few results returned in the HTTP response. Larger batches depend on the endpoint and the response size and time limits.\n\nUSAGE EXAMPLES:\n- user_input: Call the /search endpoint of username/name for AI news",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "description": "The Actor: its ID, or its name in the \"username/name\" form, such as \"apify/web-fetch\"."
+            },
+            "method": {
+              "type": "string",
+              "enum": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ],
+              "description": "HTTP method: GET, POST, PUT, PATCH, or DELETE. The Actor accepts or rejects it."
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The path of an operation in the Actor API schema, starting with /. Take it from the schema; do not guess it.\nA query string written into the path is sent too."
+            },
+            "query": {
+              "description": "Query parameters of the operation, by name. A boolean is sent as true or false, and an array as a repeated parameter (name=a&name=b), or comma-joined (name=a,b) where the operation documents the parameter so. Added to a query string in the path.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "body": {
+              "description": "The JSON request body, sent as application/json. Not allowed with GET.",
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/properties/body"
+                  }
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "actor",
+            "method",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "actorId": {
+              "type": "string",
+              "description": "Actor ID"
+            },
+            "actorName": {
+              "type": "string",
+              "description": "Actor full name (username/name)"
+            },
+            "interface": {
+              "type": "string",
+              "enum": [
+                "server"
+              ],
+              "description": "The Actor interface used: its Actor Server"
+            },
+            "tenancy": {
+              "type": "string",
+              "enum": [
+                "single-tenant",
+                "multi-tenant"
+              ],
+              "description": "single-tenant: a run of the Actor in your account served the request; multi-tenant: a run of the Actor's owner did, charged per event"
+            },
+            "method": {
+              "type": "string",
+              "description": "HTTP method sent"
+            },
+            "path": {
+              "type": "string",
+              "description": "Path sent, with its query"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status received"
+            },
+            "contentType": {
+              "type": "string",
+              "description": "Content-Type of the response; absent when it had none"
+            },
+            "body": {
+              "type": "string",
+              "description": "Response body as text; empty when the response had none; its start when truncated; absent when omitted"
+            },
+            "bytes": {
+              "type": "integer",
+              "description": "Size of the body received in bytes, after decompression"
+            },
+            "bodyTruncated": {
+              "type": "boolean",
+              "const": true,
+              "description": "The response body is longer than the limit; body holds its start"
+            },
+            "bodyOmitted": {
+              "type": "boolean",
+              "const": true,
+              "description": "The response arrived, but its body was not returned"
+            },
+            "reason": {
+              "type": "string",
+              "description": "Why the response body was omitted"
+            },
+            "location": {
+              "type": "string",
+              "description": "Location header of a redirect, which is not followed"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Readable summary of the HTTP response"
+            },
+            "errorMessage": {
+              "type": "string",
+              "description": "The error string of a JSON {\"error\": ...} error body; other error bodies are only in body"
+            },
+            "nextStep": {
+              "type": "string",
+              "description": "What to do next: where to correct the request, why the Actor Server refused it, or what to tell the user"
+            },
+            "usageNotice": {
+              "type": "string",
+              "description": "Present when the account is close to its monthly usage limit: what the user can do before runs get blocked. Pass it on to the user."
+            }
+          },
+          "required": [
+            "actorId",
+            "actorName",
+            "interface",
+            "tenancy",
+            "method",
+            "path",
+            "status",
+            "summary"
+          ],
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "body",
+                "bytes"
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "bodyOmitted",
+                "reason"
+              ]
+            }
+          ]
+        },
+        "annotations": {
+          "title": "Send Server Actor request",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "unpublish-actor-task",
+        "title": "Unpublish Actor task",
+        "description": "Unpublish a task from its public landing page.\nThe public display configuration is preserved, so the task can be published again later with publish-actor-task. Unpublishing a task\nthat is not published does nothing.\nRequires write access to both the task and its Actor.\n\nUSAGE:\n- Use when the user wants to take down a task's public landing page.\n\nUSAGE EXAMPLES:\n- user_input: Unpublish my task my-task\n- user_input: Unpublish task E2jjCZBezvAZnX8Rb",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The task to unpublish: its ID, its name (resolved against your own tasks), or \"username/task-name\" for a task owned by someone else."
+            }
+          },
+          "required": [
+            "taskId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "description": "ID of the task"
+            },
+            "actorId": {
+              "type": "string",
+              "description": "ID of the Actor the task belongs to"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the task"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Human-readable title of the task"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Short description of the task"
+            },
+            "publishedAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the task was published (ISO 8601); null when the task is not published"
+            },
+            "publicConfig": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "seoTitle": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "seoDescription": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "inputSchemaFields": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "datasetName": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "datasetView": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Public display configuration of the task landing page"
+            },
+            "input": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The stored task input, as the API returns it; fields the Actor declares as secret are encrypted placeholders, never plaintext. Its keys are what `publicConfig.inputSchemaFields` can use."
+            }
+          },
+          "required": [
+            "taskId",
+            "actorId",
+            "name",
+            "title",
+            "description",
+            "publishedAt",
+            "publicConfig",
+            "input"
+          ]
+        },
+        "annotations": {
+          "title": "Unpublish Actor task",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "update-actor-task",
+        "title": "Update Actor task",
+        "description": "Update a saved Actor task: its input, run options, or the public display configuration (`publicConfig`) of its landing page.\nThis does not publish or unpublish the task; use publish-actor-task and unpublish-actor-task for that.\nTo publish a task, `publicConfig.inputSchemaFields` (at least one field name from the task input),\n`publicConfig.datasetView`, and `publicConfig.seoDescription` must be set here first. Updating `publicConfig`\nrequires write access to the task's Actor.\n\nUSAGE:\n- Use to change a task's input or run options.\n- Use to fill in the public display configuration before publishing a task.\n\nUSAGE EXAMPLES:\n- user_input: Change my task my-task to use the beta build\n- user_input: Set up my-task for publishing with the overview dataset view",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The task to update: its ID, its name (resolved against your own tasks), or \"username/task-name\" for a task owned by someone else."
+            },
+            "name": {
+              "description": "New name of the task: 3-63 characters, letters, digits and dashes only.",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 63,
+              "pattern": "^([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9])$"
+            },
+            "title": {
+              "description": "New human-readable title of the task.",
+              "type": "string"
+            },
+            "description": {
+              "description": "New short description of the task.",
+              "type": "string"
+            },
+            "input": {
+              "description": "Replacement input JSON for the task. Replaces the stored input, it is not merged into it.",
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            },
+            "build": {
+              "description": "Actor build tag or number to run, e.g. \"latest\".",
+              "type": "string"
+            },
+            "timeoutSecs": {
+              "description": "Run timeout in seconds; 0 means no timeout.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "memoryMbytes": {
+              "description": "Memory limit for the run in megabytes.",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "publicConfig": {
+              "description": "Public display configuration of the task landing page. Provided fields are merged into the stored configuration; the publication state itself is not changed here.",
+              "type": "object",
+              "properties": {
+                "seoTitle": {
+                  "description": "Title shown on the public landing page and in search results. At most 60 characters.",
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "seoDescription": {
+                  "description": "Description shown on the public landing page. Required to publish. At most 160 characters.",
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "inputSchemaFields": {
+                  "description": "Names of the input fields to display on the public page. At least one valid field is required to publish; the names must exist in the task input.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "datasetName": {
+                  "description": "Name of the dataset whose schema provides the views.",
+                  "type": "string"
+                },
+                "datasetView": {
+                  "description": "View key from the Actor's dataset schema. Required to publish; ask the user, no tool lists dataset views.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "taskId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "description": "ID of the task"
+            },
+            "actorId": {
+              "type": "string",
+              "description": "ID of the Actor the task belongs to"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the task"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Human-readable title of the task"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Short description of the task"
+            },
+            "publishedAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the task was published (ISO 8601); null when the task is not published"
+            },
+            "publicConfig": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "seoTitle": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "seoDescription": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "inputSchemaFields": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "datasetName": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "datasetView": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Public display configuration of the task landing page"
+            },
+            "input": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The stored task input, as the API returns it; fields the Actor declares as secret are encrypted placeholders, never plaintext. Its keys are what `publicConfig.inputSchemaFields` can use."
+            }
+          },
+          "required": [
+            "taskId",
+            "actorId",
+            "name",
+            "title",
+            "description",
+            "publishedAt",
+            "publicConfig",
+            "input"
+          ]
+        },
+        "annotations": {
+          "title": "Update Actor task",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "update-actor-version",
+        "title": "Update Actor version",
+        "description": "Change files of an Actor version in one call: write, edit, or delete them. Files the call does not mention stay as they are.\nThe operations apply in order to a fresh read of the version and are saved together; when any of them fails, nothing is saved.\n- write {path, content, encoding?}: creates a file, or replaces one given its expectedHash.\n- edit {path, edits: [{oldText, newText}], expectedHash?}: replaces text in a UTF-8 file. Each oldText must match exactly once, byte for byte.\n- delete {path, expectedHash}: removes a file. To rename a file, delete it and write it at the new path.\nA call takes at most 100 operations and at most 20 edits in total across its edit operations.\nexpectedHash and expectedRevision take the hash and revision from the version listing. A failed check names the operation, the file, and one of FILE_EXISTS, FILE_NOT_FOUND, HASH_MISMATCH, NO_MATCH, MULTIPLE_MATCHES, NOT_TEXT, or REVISION_MISMATCH.\nBinary files take base64 content with encoding base64; files with a binary extension such as .png default to it.\nOnly versions stored as files can be changed. Env vars and the build tag are never changed.\nautoBuild starts a build after the write and returns without waiting. Without it, runs keep using the previous build.\n\nUSAGE:\n- Use to fix a bug or add a feature in an Actor's code, a few files at a time.\n\nUSAGE EXAMPLES:\n- user_input: Fix the typo in src/main.js of my Actor john/my-scraper\n- user_input: Add a README to my Actor and rebuild it",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The Actor to change: its ID, its name (resolved against your own Actors), or its full name as username/name or username~name."
+            },
+            "versionNumber": {
+              "description": "Version to change in MAJOR.MINOR form, for example 0.1. Defaults to the only version when the Actor has exactly one.",
+              "type": "string"
+            },
+            "operations": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "write",
+                      "edit",
+                      "delete"
+                    ],
+                    "description": "write creates or replaces a file, edit replaces text in one, delete removes one."
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The file, relative to the Actor root, for example src/main.js."
+                  },
+                  "content": {
+                    "description": "write: the whole new content.",
+                    "type": "string"
+                  },
+                  "encoding": {
+                    "description": "write: utf8 for text, base64 for binary files. Defaults to base64 for binary extensions such as .png and to utf8 otherwise.",
+                    "type": "string",
+                    "enum": [
+                      "utf8",
+                      "base64"
+                    ]
+                  },
+                  "expectedHash": {
+                    "description": "write over an existing file, and delete: the file's hash from the version listing. Leave it out to create a new file. An edit checks it when given.",
+                    "type": "string"
+                  },
+                  "edits": {
+                    "description": "edit: replacements applied in order, each to the text the previous ones left.",
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "oldText": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "The exact current text to replace, copied from the file content."
+                        },
+                        "newText": {
+                          "type": "string",
+                          "description": "The text to put in its place; empty to remove oldText."
+                        }
+                      },
+                      "required": [
+                        "oldText",
+                        "newText"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              "description": "File changes, applied in order to the current files. They are saved together, or none is saved when any fails."
+            },
+            "expectedRevision": {
+              "description": "The revision of the version when you read it; the call fails if any file changed since. Pass it so that a retried call fails instead of applying its edits twice.",
+              "type": "string"
+            },
+            "autoBuild": {
+              "default": false,
+              "description": "Start a build of the version after the write, and return without waiting for it. Default: false.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "actor",
+            "operations"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "string",
+              "description": "Revision after the update, the value expectedRevision takes in a later update"
+            },
+            "changed": {
+              "type": "boolean",
+              "description": "False when the operations changed nothing, so nothing was written"
+            },
+            "changes": {
+              "type": "array",
+              "description": "One entry per file the operations created, updated, or deleted, sorted by path",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "Path relative to the Actor root"
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "created",
+                      "updated",
+                      "deleted"
+                    ]
+                  },
+                  "hash": {
+                    "type": "string",
+                    "description": "Hash of the file after the update; absent for deleted"
+                  }
+                },
+                "required": [
+                  "path",
+                  "action"
+                ]
+              }
+            },
+            "build": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Build ID"
+                },
+                "actorId": {
+                  "type": "string",
+                  "description": "ID of the Actor the build belongs to"
+                },
+                "buildNumber": {
+                  "type": "string",
+                  "description": "Build number, e.g. 0.1.12"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Build status, e.g. RUNNING, SUCCEEDED, FAILED"
+                },
+                "startedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO timestamp"
+                },
+                "finishedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO timestamp; null while the build is running"
+                },
+                "apifyConsoleUrl": {
+                  "type": "string",
+                  "description": "Personalized Apify Console link to the build; present only for Console sessions"
+                }
+              },
+              "required": [
+                "id",
+                "actorId",
+                "buildNumber",
+                "status",
+                "startedAt",
+                "finishedAt"
+              ]
+            },
+            "buildError": {
+              "type": "string",
+              "description": "Why the build did not start; set when autoBuild was true and the write succeeded without a build"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Things to know about the written version, such as empty files the build skips"
+            }
+          },
+          "required": [
+            "revision",
+            "changed",
+            "changes"
+          ]
+        },
+        "annotations": {
+          "title": "Update Actor version",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "update-schedule",
+        "title": "Update schedule",
+        "description": "Update a schedule: its cron expression or time zone, enable or disable it, rename it, or replace its actions.\nFields you omit keep their stored value. \"Pause\", \"stop\" or \"turn off\" mean `isEnabled: false`; \"resume\" or\n\"turn on\" mean `isEnabled: true` — never delete a schedule to pause it.\n`actions` replaces all stored actions, Actor and task actions alike: to add or remove one, read the schedule with get-schedule, copy its `actions`, edit the copy, and send the whole array. Replacing actions restarts exclusivity tracking,\nso a run already in progress is not counted.\n\nUSAGE:\n- Use to change when a schedule fires, to pause or resume it, or to change what it runs.\n\nUSAGE EXAMPLES:\n- user_input: Pause my schedule insta-daily\n- user_input: Change schedule insta-daily to run every 6 hours\n- user_input: Add my task weekly-report to schedule insta-daily",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "scheduleId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The schedule to update: its ID, its name (resolved against your own schedules), or \"username/schedule-name\" for a schedule owned by someone else."
+            },
+            "name": {
+              "description": "Name of the schedule, unique within the account: 3-63 characters, letters, digits and dashes only (e.g. \"insta-daily\"). Generated when omitted.",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 63
+            },
+            "title": {
+              "description": "Human-readable title, at most 40 characters. Generated from the name when omitted.",
+              "type": "string",
+              "maxLength": 40
+            },
+            "description": {
+              "description": "What the schedule is for.",
+              "type": "string",
+              "maxLength": 5000
+            },
+            "cronExpression": {
+              "description": "When the schedule fires, as a standard 5-field cron expression \"minute hour day-of-month month day-of-week\" evaluated in `timezone`. Examples: \"0 9 * * *\" daily at 09:00, \"0 */6 * * *\" every 6 hours, \"0 9 * * 1\" Mondays at 09:00, \"0 0 1 * *\" on the 1st of each month. The shortcuts @hourly, @daily, @weekly, @monthly and @yearly fire at a random offset inside their period (@daily somewhere between 00:05 and 06:00), so use them only when the user names no time. An optional leading seconds field is accepted; the minimum interval between runs is 10 seconds.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "timezone": {
+              "description": "IANA time zone the cron expression is evaluated in, e.g. \"Europe/Prague\", \"America/New_York\", \"Asia/Tokyo\". Default \"UTC\". Take it from the user's wording (\"9am Prague time\").",
+              "type": "string",
+              "minLength": 1
+            },
+            "isEnabled": {
+              "description": "Whether the schedule fires. false pauses it without losing its configuration.",
+              "type": "boolean"
+            },
+            "isExclusive": {
+              "description": "If true (the default), an action is skipped while its previous scheduled run is still running.",
+              "type": "boolean"
+            },
+            "actions": {
+              "description": "Replaces ALL stored actions, Actor and task actions alike: send every action to keep, the ones left out are deleted. Omit to leave the actions unchanged. At most 10 Actor entries and 10 task entries, counted separately.",
+              "minItems": 1,
+              "maxItems": 20,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "actorId": {
+                    "description": "Actor to run: its ID, its name (resolved against your own Actors), or \"username/actor-name\". Give either actorId or taskId, never both.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "taskId": {
+                    "description": "Task to run: its ID, its name (resolved against your own tasks), or \"username/task-name\".",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "input": {
+                    "description": "For an Actor: the input JSON it runs with. For a task: top-level keys that override the stored task input for this run (shallow merge; a nested object replaces the stored one).",
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": true
+                  },
+                  "build": {
+                    "description": "Actor actions only: build tag or number to run, e.g. \"latest\".",
+                    "type": "string"
+                  },
+                  "timeoutSecs": {
+                    "description": "Actor actions only: run timeout in seconds; 0 means no timeout.",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "memoryMbytes": {
+                    "description": "Actor actions only: memory limit for the run in megabytes.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "restartOnError": {
+                    "description": "Actor actions only: restart the run when it fails.",
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "scheduleId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "scheduleId": {
+              "type": "string",
+              "description": "ID of the schedule"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the schedule"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Human-readable title of the schedule"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Description of the schedule"
+            },
+            "cronExpression": {
+              "type": "string",
+              "description": "When the schedule fires, as a cron expression"
+            },
+            "timezone": {
+              "type": "string",
+              "description": "Time zone the cron expression is evaluated in"
+            },
+            "isEnabled": {
+              "type": "boolean",
+              "description": "Whether the schedule fires"
+            },
+            "isExclusive": {
+              "type": "boolean",
+              "description": "Whether an action is skipped while its previous scheduled run is still running"
+            },
+            "nextRunAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Next firing time (ISO 8601); null while the schedule is disabled"
+            },
+            "lastRunAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last firing time (ISO 8601); null when the schedule has not fired yet"
+            },
+            "createdAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the schedule was created (ISO 8601)"
+            },
+            "modifiedAt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the schedule was last changed (ISO 8601)"
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "actorId": {
+                    "type": "string",
+                    "description": "ID of the Actor this action runs (Actor actions only)"
+                  },
+                  "taskId": {
+                    "type": "string",
+                    "description": "ID of the task this action runs (task actions only)"
+                  },
+                  "input": {
+                    "anyOf": [
+                      {
+                        "type": "object"
+                      },
+                      {
+                        "type": "array"
+                      },
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The Actor input, or the overrides applied on top of the stored task input; secret fields are encrypted placeholders. A non-JSON Actor input body is returned as a string."
+                  },
+                  "build": {
+                    "type": "string",
+                    "description": "Actor build tag or number (Actor actions only)"
+                  },
+                  "timeoutSecs": {
+                    "type": "number",
+                    "description": "Run timeout in seconds (Actor actions only)"
+                  },
+                  "memoryMbytes": {
+                    "type": "number",
+                    "description": "Run memory limit in megabytes (Actor actions only)"
+                  },
+                  "restartOnError": {
+                    "type": "boolean",
+                    "description": "Restart the run when it fails (Actor actions only)"
+                  }
+                }
+              },
+              "description": "What the schedule runs, in the same shape the schedule tools accept as input"
+            }
+          },
+          "required": [
+            "scheduleId",
+            "name",
+            "title",
+            "description",
+            "cronExpression",
+            "timezone",
+            "isEnabled",
+            "isExclusive",
+            "nextRunAt",
+            "lastRunAt",
+            "createdAt",
+            "modifiedAt",
+            "actions"
+          ]
+        },
+        "annotations": {
+          "title": "Update schedule",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      }
+    ]
+  },
   "brightdata": {
     "provider": "brightdata",
     "url": "https://mcp.brightdata.com/mcp",

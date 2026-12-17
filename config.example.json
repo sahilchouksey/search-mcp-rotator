@@ -106,6 +106,16 @@
       ],
       "strategy": "round-robin",
       "cooldownMs": 60000
+    },
+    "apify": {
+      "enabled": true,
+      "url": "https://mcp.apify.com/?tools=actors,docs,runs,storage,tasks,schedules,builds,versions,api,apify/web-search,apify/web-fetch,apify/rag-web-browser,report-problem,get-actor-list&telemetry-enabled=false",
+      "authPattern": "bearer",
+      "keys": [
+        "apify_api_key_1"
+      ],
+      "strategy": "round-robin",
+      "cooldownMs": 60000
     }
   }
 }

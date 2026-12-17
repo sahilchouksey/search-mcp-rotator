@@ -173,4 +173,111 @@ assert.equal(
   "citerocket invalid token cooldown should be one year",
 );
 
+// Apify MCP (mcp.apify.com): verified live contract.
+// - 401 invalid_token / no token -> rotate key, 1 year cooldown
+// - 402 platform credits exhausted -> rotate key, 1 hour cooldown
+// - 429 code -32050 "Rate limit exceeded" data.retryAfter -> account-wide
+//   (20 req/s per user), surfaced to the caller with the retryAfter cooldown,
+//   never rotated
+const apify = new ExhaustionDetector("apify");
+
+assert.equal(
+  apify.isExhausted({
+    statusCode: 401,
+    body: '{"error":"invalid_token","error_description":"Missing or invalid access token."}',
+  }),
+  true,
+  "apify should rotate on 401 invalid_token",
+);
+
+assert.equal(
+  extractCooldown(
+    {
+      statusCode: 401,
+      body: '{"error":"invalid_token","error_description":"Missing or invalid access token."}',
+    },
+    "apify",
+    60_000,
+  ),
+  365 * 24 * 60 * 60 * 1000,
+  "apify 401 invalid_token cooldown should be one year",
+);
+
+assert.equal(
+  apify.isExhausted({ isError: true, mcpResultText: '{"error":"invalid_token"}' }),
+  true,
+  "apify should rotate on invalid_token body without status",
+);
+
+assert.equal(
+  apify.isExhausted({ statusCode: 402 }),
+  true,
+  "apify should rotate on a direct 402 response",
+);
+
+assert.equal(
+  extractCooldown({ statusCode: 402 }, "apify", 60_000),
+  60 * 60 * 1000,
+  "apify 402 credits exhausted cooldown should be one hour",
+);
+
+assert.equal(
+  apify.isExhausted({
+    isError: true,
+    mcpResultText: "Insufficient credits to run this Actor",
+  }),
+  true,
+  "apify should rotate on insufficient credits body",
+);
+
+assert.equal(
+  apify.isExhausted({
+    isError: true,
+    mcpResultText:
+      '{"jsonrpc":"2.0","error":{"code":-32050,"message":"Rate limit exceeded","data":{"retryAfter":1}}}',
+  }),
+  false,
+  "apify 429 rate limit is account-wide; surface it instead of rotating keys",
+);
+
+assert.equal(
+  extractCooldown(
+    {
+      isError: true,
+      mcpResultText:
+        '{"jsonrpc":"2.0","error":{"code":-32050,"message":"Rate limit exceeded","data":{"retryAfter":1}}}',
+    },
+    "apify",
+    60_000,
+  ),
+  1_000,
+  "apify 429 cooldown should honor the embedded retryAfter seconds",
+);
+
+assert.equal(
+  apify.isExhausted({
+    isError: true,
+    mcpResultText:
+      "Actor 'definitely/not-exist-actor-xyz' was not found.\nPlease verify Actor ID or name format",
+  }),
+  false,
+  "apify should not rotate on actor-not-found input error",
+);
+
+assert.equal(
+  apify.isExhausted({
+    isError: true,
+    mcpResultText:
+      'Invalid arguments for tool "call-actor".\nValidation errors: root: must have required property \'actor\'.',
+  }),
+  false,
+  "apify should not rotate on input validation errors",
+);
+
+assert.equal(
+  apify.isExhausted({ isError: true, mcpResultText: "Error: fetch failed" }),
+  false,
+  "apify should not rotate on transient fetch error",
+);
+
 console.log("detector regression tests passed");

@@ -85,13 +85,14 @@ One entry covers all your configured providers.
 | **Dappier**     | Query param   | Real-time news, finance, sports, weather        |
 | **Parallel**    | Custom header | Highest-accuracy general web search             |
 | **CiteRocket**  | Stdio + env   | Reddit search, posts, comments, subreddits, users |
+| **Apify**       | Bearer header | 3,000+ scrapers (Actors), web search/fetch, storage, runs |
 
 ---
 
 ## Features
 
 - **Transparent Key Rotation** — automatic failover between API keys
-- **Multi-Provider Support** — 9 providers, HTTP auth patterns and stdio env injection handled automatically
+- **Multi-Provider Support** — 10 providers, HTTP auth patterns and stdio env injection handled automatically
 - **Flexible Rotation Strategies** — round-robin, priority, random per tool call
 - **Circuit Breaker** — prevents cascading failures
 - **Configurable Cooldowns** — smart recovery timing per provider
@@ -102,11 +103,11 @@ One entry covers all your configured providers.
 
 ## Tool-Definition Diet (Context Compression)
 
-OpenCode and similar eager-loading clients inject the full `tools/list` response into the model context on every session. With 67 tools across 9 providers the default payload is **~116 KB / ~29 k tokens**. The tool-definition diet trims verbose descriptions and non-functional schema annotations at `tools/list` exposure time, reducing this to **~49 KB / ~12 k tokens** — a **~58% saving** — while keeping the AI contract byte-identical:
+OpenCode and similar eager-loading clients inject the full `tools/list` response into the model context on every session. With 114 tools across 10 providers the default payload is **~308 KB / ~77 k tokens**. The tool-definition diet trims verbose descriptions and non-functional schema annotations at `tools/list` exposure time, reducing this to **~162 KB / ~40 k tokens** — a **~48% saving** — while keeping the AI contract byte-identical:
 
 | What is kept (never changed) | What is stripped |
 |---|---|
-| All 67 tool names (`provider__toolname`) | Verbose multi-paragraph tool descriptions (truncated to first sentence) |
+| All 114 tool names (`provider__toolname`) | Verbose multi-paragraph tool descriptions (truncated to first sentence) |
 | All property names, types, required arrays, enums | Per-property `description` fields |
 | `additionalProperties`, `format`, `minLength`, `maxLength` | `annotations` object (title, readOnlyHint, etc.) |
 | Upstream routing, key rotation, retry logic | `$schema` meta-annotation |
@@ -117,6 +118,7 @@ The model calls tools **exactly as it does today** — same names, same argument
 
 | Provider | Tools | OFF (bytes) | ON (bytes) | Saved |
 |---|---|---|---|---|
+| apify | 47 | 192,147 | 113,089 | 41.1% |
 | brightdata | 5 | 4,500 | 2,402 | 46.6% |
 | citerocket | 14 | 8,578 | 5,058 | 41.0% |
 | dappier | 8 | 9,098 | 4,573 | 49.7% |
@@ -126,7 +128,7 @@ The model calls tools **exactly as it does today** — same names, same argument
 | olostep | 10 | 12,938 | 6,069 | 53.1% |
 | parallel | 2 | 12,273 | 8,147 | 33.6% |
 | tavily | 5 | 9,747 | 4,202 | 56.9% |
-| **Total** | **67** | **116,109** | **48,590** | **58.2%** |
+| **Total** | **114** | **308,245** | **161,668** | **47.6%** |
 
 Firecrawl dominates the savings (19 tools with very long descriptions). Parallel's savings are lower (33.6%) because its schema structure is larger relative to its descriptions.
 
@@ -212,9 +214,9 @@ Legacy prefixed calls (e.g. `firecrawl__firecrawl_monitor_create`) continue to w
 
 | Mode | Firecrawl tools | Firecrawl bytes | Total tools | Total bytes |
 |---|---|---|---|---|
-| OFF (default) | 19 | 52,311 | 67 | 116,109 |
-| ON (diet only) | 19 | 15,663 | 67 | 48,590 |
-| ON (diet + consolidation) | **10** | **~12,741** | **44** | **~40,621** |
+| OFF (default) | 19 | 52,311 | 114 | 308,245 |
+| ON (diet only) | 19 | 15,663 | 114 | 161,668 |
+| ON (diet + consolidation) | **10** | **~12,741** | **105** | **~158,746** |
 
 ---
 
@@ -247,6 +249,14 @@ cp config.example.json ~/.config/search-mcp-rotator/config.json
       "keys": ["cite_live_your_key"],
       "strategy": "round-robin",
       "cooldownMs": 60000
+    },
+    "apify": {
+      "enabled": true,
+      "url": "https://mcp.apify.com/?tools=actors,docs,runs,storage,apify/web-search,apify/web-fetch&telemetry-enabled=false",
+      "authPattern": "bearer",
+      "keys": ["apify_api_your_key"],
+      "strategy": "round-robin",
+      "cooldownMs": 60000
     }
   }
 }
@@ -254,12 +264,20 @@ cp config.example.json ~/.config/search-mcp-rotator/config.json
 
 Providers default to `"transport": "http"` when omitted. For `"transport": "stdio"`, the rotator spawns `command` + `args` and injects the active key into `keyEnvVar` for each key rotation.
 
+> **Apify tool selection:** the `?tools=` query parameter **replaces** the
+> upstream default tool set — list every category you want. The example above
+> loads a common subset; trim or extend it as needed, e.g. add
+> `tasks,schedules,builds,versions,api,get-actor-list` for the full 47-tool
+> surface. Keep `telemetry-enabled=false` to opt out of Apify's usage
+> telemetry.
+
 Keys can also be set via environment variables:
 
 ```bash
 export EXA_KEYS="key1,key2,key3"
 export FIRECRAWL_KEYS="key1,key2"
 export CITEROCKET_KEYS="cite_live_key1,cite_live_key2"
+export APIFY_KEYS="apify_api_key1,apify_api_key2"
 ```
 
 ---

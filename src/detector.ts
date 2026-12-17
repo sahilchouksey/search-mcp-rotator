@@ -79,6 +79,14 @@ function parseRetryAfterText(text: string): number | undefined {
   return value * 1000;
 }
 
+/** Extract `retryAfter` (seconds) from an embedded JSON-RPC error data blob, e.g. Apify's 429. */
+function parseRetryAfterData(text: string): number | undefined {
+  const match = text.match(/"retryafter"\s*:\s*(\d+(?:\.\d+)?)/i);
+  if (!match) return undefined;
+  const value = Number(match[1]);
+  return Number.isFinite(value) ? value : undefined;
+}
+
 // Provider-specific exhaustion patterns from PROVIDERS.md
 export const PROVIDER_EXHAUSTION_CONFIG = {
   exa: {
@@ -223,6 +231,33 @@ export const PROVIDER_EXHAUSTION_CONFIG = {
     hasRetryAfterHeader: false,
   },
 
+  apify: {
+    // 429 is account-wide (20 req/s per user) and returns retryAfter: 1 in the
+    // JSON-RPC error data, so it is surfaced to the caller instead of rotating
+    // keys. 401 is invalid_token, 402 is exhausted platform credits.
+    httpStatusCodes: [401, 402, 403],
+    jsonRpcErrorCodes: [],
+    messagePatterns: [
+      "invalid_token",
+      "missing or invalid access token",
+      "unauthorized",
+      "insufficient credits",
+      "insufficient_credits",
+      "credits exhausted",
+      "credits_exhausted",
+      "out of credits",
+      "no credits",
+      "credit balance",
+      "payment required",
+      "billing",
+      "plan limit",
+      "usage limit exceeded",
+      "monthly usage limit",
+    ],
+    cooldownOverrides: { 401: YEAR_MS, 402: HOUR_MS, 403: YEAR_MS },
+    hasRetryAfterHeader: true,
+  },
+
   citerocket: {
     // QPS_LIMIT_EXCEEDED (429) is account-wide and refills in ~1s, so it is
     // surfaced to the caller instead of rotating keys. 402 is the documented
@@ -341,6 +376,8 @@ export class ExhaustionDetector {
         return this.isOlostepExhausted(error);
       case "dappier":
         return this.isDappierExhausted(error);
+      case "apify":
+        return this.isApifyExhausted(error);
       case "citerocket":
         return this.isCiteRocketExhausted(error);
       case "parallel":
@@ -602,6 +639,36 @@ export class ExhaustionDetector {
     );
   }
 
+  private isApifyExhausted(error: ExhaustionError): boolean {
+    const status = getStatusCode(error);
+    const text = getLowerText(error);
+
+    if (status && [400, 404, 409, 422].includes(status)) return false;
+    // 429 (Rate limit exceeded, code -32050) is account-wide — 20 req/s per
+    // user — and returns data.retryAfter: 1. Surfaced to the caller, not
+    // treated as key exhaustion. 401 is invalid_token; 402 is exhausted
+    // platform credits.
+    if (status && [401, 402, 403].includes(status)) return true;
+
+    return includesAny(text, [
+      "invalid_token",
+      "missing or invalid access token",
+      "unauthorized",
+      "insufficient credits",
+      "insufficient_credits",
+      "credits exhausted",
+      "credits_exhausted",
+      "out of credits",
+      "no credits",
+      "credit balance",
+      "payment required",
+      "billing",
+      "plan limit",
+      "usage limit exceeded",
+      "monthly usage limit",
+    ]);
+  }
+
   private isCiteRocketExhausted(error: ExhaustionError): boolean {
     const status = getStatusCode(error);
     const text = getLowerText(error);
@@ -769,6 +836,40 @@ export function extractCooldown(
   if (providerName === "dappier") {
     if (statusCode === 401) return YEAR_MS;
     if (includesAny(text, ["credits", "billing", "quota"])) return HOUR_MS;
+  }
+
+  if (providerName === "apify") {
+    // The 429 JSON-RPC error carries data.retryAfter (seconds) — verified
+    // live: {"code":-32050,"message":"Rate limit exceeded","data":{"retryAfter":1}}.
+    const retryAfterData = parseRetryAfterData(text);
+    if (retryAfterData !== undefined) return retryAfterData * 1000;
+    if (
+      includesAny(text, [
+        "invalid_token",
+        "missing or invalid access token",
+        "invalid access token",
+      ])
+    ) {
+      return YEAR_MS;
+    }
+    if (
+      includesAny(text, [
+        "insufficient credits",
+        "insufficient_credits",
+        "credits exhausted",
+        "credits_exhausted",
+        "out of credits",
+        "no credits",
+        "credit balance",
+        "payment required",
+        "billing",
+        "plan limit",
+        "usage limit exceeded",
+        "monthly usage limit",
+      ])
+    ) {
+      return HOUR_MS;
+    }
   }
 
   if (providerName === "citerocket") {
